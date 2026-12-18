@@ -29,67 +29,122 @@
 
     <style>
         :root {
-            --bg: #0f172a;
-            --card: #1e293b;
+            --bg: #071324;
+            --card: rgba(15, 29, 48, 0.86);
             --text: #f8fafc;
             --muted: #94a3b8;
             --accent: #0ea5e9;
             --whatsapp: #25D366;
             --max: #3b82f6;
             --tg: #2AABEE;
-            --warn-bg: rgba(245, 158, 11, 0.12);
+            --warn-bg: rgba(245, 158, 11, 0.14);
             --warn-border: #f59e0b;
             --warn-text: #fcd34d;
         }
         * { box-sizing: border-box; margin: 0; padding: 0; }
         body {
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-            background: var(--bg);
             color: var(--text);
             line-height: 1.6;
+            /* Глубокий водный фон с плавными волнами и бликами */
+            background-color: var(--bg);
+            background-image: 
+                radial-gradient(ellipse at 50% 0%, rgba(14, 165, 233, 0.22) 0%, transparent 65%),
+                radial-gradient(circle at 85% 40%, rgba(2, 132, 199, 0.14) 0%, transparent 50%),
+                radial-gradient(circle at 15% 75%, rgba(6, 182, 212, 0.12) 0%, transparent 55%),
+                url("data:image/svg+xml,%3Csvg xmlns='http://w3.org' width='240' height='120' viewBox='0 0 240 120'%3E%3Cpath d='M0 30 Q 60 10, 120 30 T 240 30' fill='none' stroke='%230ea5e9' stroke-opacity='0.07' stroke-width='1.5'/%3E%3Cpath d='M0 70 Q 60 50, 120 70 T 240 70' fill='none' stroke='%2338bdf8' stroke-opacity='0.06' stroke-width='1.5'/%3E%3Cpath d='M0 110 Q 60 90, 120 110 T 240 110' fill='none' stroke='%230284c7' stroke-opacity='0.07' stroke-width='1.5'/%3E%3C/svg%3E");
+            background-attachment: fixed;
         }
         .container { max-width: 960px; margin: 0 auto; padding: 20px; }
         header {
             text-align: center;
-            padding: 40px 20px;
-            border-bottom: 1px solid #334155;
+            padding: 36px 20px 40px;
+            border-bottom: 1px solid rgba(56, 189, 248, 0.2);
         }
-        .brand-name {
-            font-size: 1.4rem;
+
+        /* Креативный логотип ЯкорьСервис */
+        .logo-box {
+            display: inline-flex;
+            align-items: center;
+            gap: 14px;
+            background: rgba(15, 29, 48, 0.9);
+            border: 1px solid rgba(14, 165, 233, 0.35);
+            padding: 10px 22px 10px 14px;
+            border-radius: 50px;
+            margin-bottom: 18px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.35);
+        }
+        .logo-text {
+            text-align: left;
+            line-height: 1.15;
+        }
+        .logo-title {
+            font-size: 1.35rem;
             font-weight: 800;
             letter-spacing: 0.5px;
-            color: var(--accent);
+            color: #fff;
             text-transform: uppercase;
-            margin-bottom: 10px;
         }
+        .logo-title span { color: var(--accent); }
+        .logo-sub {
+            font-size: 0.72rem;
+            color: var(--muted);
+            letter-spacing: 0.8px;
+            text-transform: uppercase;
+        }
+
         .badge {
             display: inline-block;
-            background: rgba(14, 165, 233, 0.15);
-            color: var(--accent);
+            background: rgba(14, 165, 233, 0.16);
+            border: 1px solid rgba(14, 165, 233, 0.3);
+            color: #38bdf8;
             padding: 6px 14px;
             border-radius: 20px;
-            font-size: 0.9rem;
+            font-size: 0.88rem;
             font-weight: 600;
-            margin-bottom: 15px;
+            margin-bottom: 16px;
         }
-        h1 { font-size: 2rem; line-height: 1.25; margin-bottom: 15px; }
-        .subtitle { color: var(--muted); font-size: 1.1rem; max-width: 720px; margin: 0 auto 20px; }
+        h1 { font-size: 1.95rem; line-height: 1.28; margin-bottom: 16px; }
+        .subtitle { color: #cbd5e1; font-size: 1.08rem; max-width: 720px; margin: 0 auto 22px; }
         
-        /* Плашка предупреждения о гарантии */
+        /* Плашка предупреждения о гарантии с мини-логотипом Mako Shark */
         .warranty-notice {
-            max-width: 720px;
-            margin: 0 auto 25px;
-            padding: 14px 18px;
+            max-width: 740px;
+            margin: 0 auto 26px;
+            padding: 16px 20px;
             background: var(--warn-bg);
             border: 1px solid var(--warn-border);
-            border-radius: 10px;
+            border-radius: 12px;
             color: var(--warn-text);
             font-size: 0.95rem;
             text-align: left;
-            line-height: 1.5;
+            line-height: 1.55;
+            backdrop-filter: blur(6px);
         }
-        .warranty-notice strong {
+        .warranty-header {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 6px;
+        }
+        .warranty-header strong {
             color: #fbbf24;
+            text-transform: uppercase;
+            font-size: 0.95rem;
+        }
+        .mako-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: #0b192c;
+            border: 1px solid #38bdf8;
+            color: #f8fafc;
+            padding: 3px 10px;
+            border-radius: 6px;
+            font-size: 0.82rem;
+            font-weight: 800;
+            letter-spacing: 0.6px;
             text-transform: uppercase;
         }
 
@@ -111,36 +166,40 @@
             color: #fff;
             font-weight: 600;
             font-size: 0.95rem;
-            transition: opacity 0.2s;
+            transition: transform 0.15s, opacity 0.2s;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
         }
-        .btn:hover { opacity: 0.9; }
+        .btn:hover { opacity: 0.92; transform: translateY(-1px); }
         .btn-phone { background: var(--accent); }
         .btn-wa { background: var(--whatsapp); color: #052e16; }
         .btn-max { background: var(--max); }
-        .btn-mail { background: #475569; }
-        .btn-tg { background: #334155; color: #94a3b8; cursor: not-allowed; }
+        .btn-mail { background: #334155; border: 1px solid #475569; }
+        .btn-tg { background: rgba(30, 41, 59, 0.7); color: #94a3b8; border: 1px solid #334155; cursor: not-allowed; box-shadow: none; }
 
         /* Блоки контента */
-        section { padding: 40px 0; border-bottom: 1px solid #334155; }
+        section { padding: 40px 0; border-bottom: 1px solid rgba(56, 189, 248, 0.18); }
         h2 { font-size: 1.5rem; margin-bottom: 20px; color: #fff; }
         .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
         .card {
             background: var(--card);
             padding: 24px;
-            border-radius: 12px;
-            border: 1px solid #334155;
+            border-radius: 14px;
+            border: 1px solid rgba(56, 189, 248, 0.2);
+            backdrop-filter: blur(8px);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
         }
-        .card h3 { color: var(--accent); margin-bottom: 10px; font-size: 1.15rem; }
+        .card h3 { color: #38bdf8; margin-bottom: 12px; font-size: 1.15rem; }
         ul { padding-left: 20px; color: #cbd5e1; }
         li { margin-bottom: 8px; }
 
         /* Статьи и фото */
         .article-card img {
             width: 100%;
-            height: 180px;
+            height: 170px;
             object-fit: cover;
             border-radius: 8px;
-            background: #0f172a;
+            background: #0b192c;
+            border: 1px solid rgba(56, 189, 248, 0.15);
             margin-bottom: 15px;
         }
         .article-card p { color: var(--muted); font-size: 0.95rem; }
@@ -152,13 +211,45 @@
 
 <div class="container">
     <header>
-        <div class="brand-name">⚓ ЯкорьСервис</div>
-        <div class="badge">Принимаем моторы в ремонт со всей России через ТК</div>
+        <!-- Логотип: GPS-кольцо + электроякорь с гребным винтом и гаечным ключом -->
+        <div class="logo-box">
+            <svg width="44" height="44" viewBox="0 0 64 64" fill="none" xmlns="http://w3.org">
+                <circle cx="32" cy="32" r="29" stroke="#0ea5e9" stroke-width="2.5" stroke-dasharray="6 4"/>
+                <circle cx="32" cy="32" r="23" fill="#0b192c" stroke="#38bdf8" stroke-width="1.5"/>
+                <!-- Спутниковый сигнал GPS сверху -->
+                <path d="M25 13C29 10 35 10 39 13" stroke="#38bdf8" stroke-width="2.2" stroke-linecap="round"/>
+                <circle cx="32" cy="17" r="3" fill="#0ea5e9"/>
+                <!-- Веретено якоря в виде стержня/ключа -->
+                <line x1="32" y1="20" x2="32" y2="48" stroke="#f8fafc" stroke-width="3.2" stroke-linecap="round"/>
+                <!-- Голова мотора / перекладина -->
+                <rect x="23" y="24" width="18" height="4.5" rx="2.2" fill="#0ea5e9"/>
+                <!-- Рога якоря / лопасти винта -->
+                <path d="M18 39C18 46.5 24.5 50 32 50C39.5 50 46 46.5 46 39" stroke="#f8fafc" stroke-width="3.2" stroke-linecap="round"/>
+                <path d="M15 41L18 37L22 40" stroke="#38bdf8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M49 41L46 37L42 40" stroke="#38bdf8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <div class="logo-text">
+                <div class="logo-title">Якорь<span>Сервис</span></div>
+                <div class="logo-sub">Ремонт GPS электроякорей</div>
+            </div>
+        </div>
+
+        <div><span class="badge">Принимаем моторы в ремонт со всей России через ТК</span></div>
         <h1>Сервис по гарантийному ремонту GPS электроякорей Mako Shark в России</h1>
         <p class="subtitle">Также выполняем негарантийный ремонт и обслуживание электроякорей <strong>Haibo, Hidea, Sea-Pro, Haswing</strong>. Диагностика электроники, прошивка, восстановление герметичности.</p>
         
         <div class="warranty-notice">
-            ⚠️ <strong>Внимание! Гарантийный ремонт (только Mako Shark):</strong> перед обращением по гарантии сначала свяжитесь с вашим продавцом или дилером. Приём моторов Mako Shark по гарантии осуществляется только после согласования с продавцом или дилером. Моторы других брендов принимаются только на платный (негарантийный) ремонт.
+            <div class="warranty-header">
+                <span>⚠️ <strong>Внимание! Гарантийный ремонт:</strong></span>
+                <span class="mako-badge">
+                    <!-- Мини-логотип плавника акулы для Mako Shark -->
+                    <svg width="16" height="14" viewBox="0 0 24 20" fill="none" xmlns="http://w3.org">
+                        <path d="M2 18C6 11 11 4 19 2C17 8 17 13 21 18H2Z" fill="#0ea5e9"/>
+                    </svg>
+                    MAKO SHARK
+                </span>
+            </div>
+            Гарантийное обслуживание распространяется <strong>только на моторы Mako Shark</strong>. Перед обращением по гарантии сначала свяжитесь с вашим продавцом или дилером — приём в ремонт осуществляется только после согласования с ними. Моторы других брендов принимаются на платный (негарантийный) ремонт.
         </div>
 
         <div class="contacts-grid">
@@ -207,22 +298,19 @@
         <h2>База знаний и примеры ремонтов</h2>
         <div class="grid-2">
             <article class="card article-card">
-                <!-- Замените src на реальное фото, например img/compass.jpg -->
-                <img src="https://placehold.co" alt="Ремонт внешнего компаса и ошибка высокое магнитное поле">
+                <img src="data:image/svg+xml,%3Csvg xmlns='http://w3.org' width='600' height='340' viewBox='0 0 600 340'%3E%3Crect width='600' height='340' fill='%230b192c'/%3E%3Ccircle cx='300' cy='150' r='55' stroke='%230ea5e9' stroke-width='3' fill='none'/%3E%3Cpolygon points='300,108 310,150 300,142 290,150' fill='%23ef4444'/%3E%3Cpolygon points='300,192 310,150 300,158 290,150' fill='%2394a3b8'/%3E%3Ctext x='300' y='255' fill='%2338bdf8' font-family='sans-serif' font-size='20' font-weight='bold' text-anchor='middle'%3EРЕМОНТ ВНЕШНИХ КОМПАСОВ%3C/text%3E%3C/svg%3E" alt="Ремонт внешнего компаса и ошибка высокое магнитное поле">
                 <h3>Ошибка «Высокое магнитное поле»: причины и решение</h3>
                 <p>Разбираем, почему GPS-якорь теряет курс, как влияют помехи по шине датчика и как проводится аппаратный ремонт и калибровка магнитометра.</p>
             </article>
 
             <article class="card article-card">
-                <!-- Замените src на реальное фото, например img/yaw.jpg -->
-                <img src="https://placehold.co" alt="Рысканье электроякоря в штиль">
+                <img src="data:image/svg+xml,%3Csvg xmlns='http://w3.org' width='600' height='340' viewBox='0 0 600 340'%3E%3Crect width='600' height='340' fill='%230b192c'/%3E%3Cpath d='M180 150 Q 240 100, 300 150 T 420 150' stroke='%230ea5e9' stroke-width='4' fill='none'/%3E%3Ccircle cx='300' cy='150' r='10' fill='%2338bdf8'/%3E%3Ctext x='300' y='255' fill='%2338bdf8' font-family='sans-serif' font-size='20' font-weight='bold' text-anchor='middle'%3EУСТРАНЕНИЕ РЫСКАНЬЯ В ШТИЛЬ%3C/text%3E%3C/svg%3E" alt="Рысканье электроякоря в штиль">
                 <h3>Почему электроякорь рыскает в штиль на точке</h3>
                 <p>Причины постоянных подруливаний при отсутствии ветра: люфты рулевого узла, настройка скорости поворота головы и работа алгоритма удержания.</p>
             </article>
 
             <article class="card article-card">
-                <!-- Замените src на реальное фото, например img/board.jpg -->
-                <img src="https://placehold.co" alt="Ошибка двигателя и ремонт платы управления">
+                <img src="data:image/svg+xml,%3Csvg xmlns='http://w3.org' width='600' height='340' viewBox='0 0 600 340'%3E%3Crect width='600' height='340' fill='%230b192c'/%3E%3Crect x='245' y='100' width='110' height='100' rx='10' stroke='%230ea5e9' stroke-width='3' fill='none'/%3E%3Cpath d='M275 150 L295 150 L305 130 L315 170 L325 150' stroke='%2338bdf8' stroke-width='3' fill='none'/%3E%3Ctext x='300' y='255' fill='%2338bdf8' font-family='sans-serif' font-size='20' font-weight='bold' text-anchor='middle'%3EРЕМОНТ ПЛАТ И ДВИГАТЕЛЕЙ%3C/text%3E%3C/svg%3E" alt="Ошибка двигателя и ремонт платы управления">
                 <h3>Ошибка двигателя и ремонт плат Mako Shark / Haibo / Sea-Pro</h3>
                 <p>Диагностика силовых каскадов управления мотором, замена пробитых ключей и защита электроники от конденсата.</p>
             </article>
