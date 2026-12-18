@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none" viewBox="0 0 1200 420">
+  <defs>
+    <filter id="g">
+      <feGaussianBlur stdDeviation="6" result="b"/>
+      <feMerge>
+        <feMergeNode in="b"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+  <g filter="url(#g)" fill="none">
+    <path d="M-20 120 Q 280 50, 580 120 T 1220 120" stroke="#38bdf8" stroke-opacity="0.38" stroke-width="3"/>
+    <path d="M-20 145 Q 320 205, 620 145 T 1220 145" stroke="#0ea5e9" stroke-opacity="0.24" stroke-width="2"/>
+    <path d="M-20 310 Q 300 245, 600 310 T 1220 310" stroke="#38bdf8" stroke-opacity="0.32" stroke-width="2.5"/>
+  </g>
+</svg>
