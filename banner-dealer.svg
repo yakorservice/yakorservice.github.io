@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" fill="none">
+    <defs>
+        <linearGradient id="bgGrad" x1="0" y1="0" x2="1200" y2="630" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#030b17"/>
+            <stop offset="50%" stop-color="#071936"/>
+            <stop offset="100%" stop-color="#030b17"/>
+        </linearGradient>
+        <filter id="glow" filterUnits="userSpaceOnUse" x="-20" y="-20" width="1240" height="670">
+            <feGaussianBlur stdDeviation="5" result="blur"/>
+            <feMerge>
+                <feMergeNode in="blur"/>
+                <feMergeNode in="SourceGraphic"/>
+            </feMerge>
+        </filter>
+        <filter id="logoGlow" filterUnits="userSpaceOnUse" x="50" y="60" width="260" height="260">
+            <feGaussianBlur stdDeviation="4" result="blur"/>
+            <feMerge>
+                <feMergeNode in="blur"/>
+                <feMergeNode in="SourceGraphic"/>
+            </feMerge>
+        </filter>
+    </defs>
+
+    <!-- Тёмно-синий фон -->
+    <rect width="1200" height="630" rx="28" fill="url(#bgGrad)"/>
+    <rect x="3" y="3" width="1194" height="624" rx="26" stroke="#0ea5e9" stroke-opacity="0.45" stroke-width="3"/>
+
+    <!-- Светящиеся неоновые волны на фоне -->
+    <g filter="url(#glow)">
+        <path d="M-20 460 Q 300 380, 600 460 T 1220 460" stroke="#38bdf8" stroke-opacity="0.32" stroke-width="3.5" fill="none"/>
+        <path d="M-20 495 Q 320 565, 640 495 T 1220 495" stroke="#0ea5e9" stroke-opacity="0.24" stroke-width="2.5" fill="none"/>
+    </g>
+
+    <!-- Логотип GPS-электроякоря слева -->
+    <g transform="translate(80, 95)">
+        <circle cx="95" cy="95" r="88" fill="#030b17" stroke="#0ea5e9" stroke-width="6" filter="url(#logoGlow)"/>
+        <circle cx="95" cy="95" r="80" stroke="#38bdf8" stroke-opacity="0.6" stroke-width="2.5"/>
+        <!-- Дуги GPS -->
+        <path d="M68 32C85 21 105 21 122 32" stroke="#38bdf8" stroke-width="6" stroke-linecap="round"/>
+        <path d="M78 43C89 36 101 36 112 43" stroke="#0ea5e9" stroke-width="5.5" stroke-linecap="round"/>
+        <!-- Голова мотора -->
+        <path d="M58 54H132L123 76H67L58 54Z" fill="#0ea5e9"/>
+        <circle cx="83" cy="65" r="3.8" fill="#061224"/>
+        <circle cx="95" cy="65" r="3.8" fill="#4ade80"/>
+        <circle cx="107" cy="65" r="3.8" fill="#061224"/>
+        <!-- Штанга -->
+        <rect x="89" y="76" width="12" height="55" fill="#f8fafc"/>
+        <!-- Электромотор -->
+        <path d="M65 130C56 130 51 135 51 140.5C51 146 56 151 65 151H119V130H65Z" fill="#38bdf8"/>
+        <!-- Винт -->
+        <path d="M126 119V159" stroke="#f8fafc" stroke-width="9" stroke-linecap="round"/>
+        <circle cx="123" cy="139" r="6" fill="#0ea5e9"/>
+    </g>
+
+    <!-- Правый текстовый блок -->
+    <g transform="translate(310, 85)">
+        <!-- Плашка статуса -->
+        <rect x="0" y="0" width="530" height="42" rx="21" fill="#0ea5e9" fill-opacity="0.18" stroke="#38bdf8" stroke-width="1.5"/>
+        <text x="265" y="27" fill="#38bdf8" font-family="Arial, sans-serif" font-size="17" font-weight="bold" text-anchor="middle" letter-spacing="0.8">ГАРАНТИЙНЫЙ СЕРВИС MAKO SHARK В РОССИИ</text>
+
+        <!-- Заголовок -->
+        <text x="0" y="102" fill="#ffffff" font-family="Arial, sans-serif" font-size="52" font-weight="900">ЯКОРЬ<tspan fill="#0ea5e9">СЕРВИС</tspan></text>
+        <text x="0" y="144" fill="#e2e8f0" font-family="Arial, sans-serif" font-size="25" font-weight="bold">Профессиональный ремонт GPS-электроякорей</text>
+
+        <!-- Список услуг -->
+        <text x="0" y="196" fill="#cbd5e1" font-family="Arial, sans-serif" font-size="20">• Гарантийный ремонт Mako Shark (по согласованию с дилером)</text>
+        <text x="0" y="232" fill="#cbd5e1" font-family="Arial, sans-serif" font-size="20">• Компьютерная диагностика, прошивка, настройка алгоритмов</text>
+        <text x="0" y="268" fill="#cbd5e1" font-family="Arial, sans-serif" font-size="20">• Ремонт плат управления, редукторов, моторов и компасов</text>
+        <text x="0" y="304" fill="#38bdf8" font-family="Arial, sans-serif" font-size="20" font-weight="bold">• Приём в ремонт со всей России через ТК (СДЭК, ПЭК, ДЛ)</text>
+    </g>
+
+    <!-- Нижняя плашка контактов -->
+    <g transform="translate(80, 465)">
+        <rect x="0" y="0" width="1040" height="105" rx="18" fill="#0b1a30" fill-opacity="0.92" stroke="#0ea5e9" stroke-opacity="0.5" stroke-width="2"/>
+        
+        <text x="32" y="42" fill="#94a3b8" font-family="Arial, sans-serif" font-size="16">ТЕЛЕФОН / WHATSAPP / MAX:</text>
+        <text x="32" y="76" fill="#ffffff" font-family="Arial, sans-serif" font-size="28" font-weight="bold">+7 (916) 796-17-46</text>
+
+        <line x1="380" y1="20" x2="380" y2="85" stroke="#334155" stroke-width="2"/>
+
+        <text x="415" y="42" fill="#94a3b8" font-family="Arial, sans-serif" font-size="16">TELEGRAM КАНАЛ:</text>
+        <text x="415" y="76" fill="#38bdf8" font-family="Arial, sans-serif" font-size="26" font-weight="bold">t.me/yakorservice</text>
+
+        <line x1="700" y1="20" x2="700" y2="85" stroke="#334155" stroke-width="2"/>
+
+        <text x="735" y="42" fill="#94a3b8" font-family="Arial, sans-serif" font-size="16">ОФИЦИАЛЬНЫЙ САЙТ:</text>
+        <text x="735" y="76" fill="#38bdf8" font-family="Arial, sans-serif" font-size="24" font-weight="bold">yakorservice.github.io</text>
+    </g>
+</svg>
