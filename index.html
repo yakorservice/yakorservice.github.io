@@ -194,7 +194,26 @@
         }
         .article-card p { color: var(--muted); font-size: 0.95rem; }
 
+        /* Подвал и ссылка на официальный сайт Mako Shark */
         footer { text-align: center; padding: 30px 20px; color: var(--muted); font-size: 0.9rem; }
+        .partner-link-box {
+            margin: 14px 0;
+        }
+        .partner-link {
+            display: inline-block;
+            color: #38bdf8;
+            text-decoration: none;
+            font-weight: 600;
+            padding: 6px 14px;
+            border-radius: 8px;
+            background: rgba(14, 165, 233, 0.1);
+            border: 1px solid rgba(56, 189, 248, 0.3);
+            transition: background 0.2s;
+        }
+        .partner-link:hover {
+            background: rgba(14, 165, 233, 0.2);
+            text-decoration: underline;
+        }
     </style>
 </head>
 <body>
@@ -256,7 +275,9 @@
 
         <div class="contacts-grid">
             <a href="tel:+79167961746" class="btn btn-phone">📞 +7 (916) 796-17-46</a>
-            <a href="https://wa.me" target="_blank" class="btn btn-wa">💬 WhatsApp</a>
+            <!-- ПРОВЕРЬТЕ ССЫЛКУ WHATSAPP -->
+            <a href="https://wa.me/79167961746" target="_blank" class="btn btn-wa">💬 WhatsApp</a>
+            <!-- ПРОВЕРЬТЕ ССЫЛКУ TELEGRAM -->
             <a href="https://t.me/yakorservice" target="_blank" class="btn btn-tg">✈️ Telegram</a>
             <a href="https://max.ru" target="_blank" class="btn btn-max" title="Найти по номеру +79167961746">🔵 MAX (+7 916 796-17-46)</a>
             <a href="mailto:servicemakoshark@gmail.com" class="btn btn-mail">✉️ servicemakoshark@gmail.com</a>
@@ -319,11 +340,27 @@
         </div>
     </section>
 
-    <footer>
+    <f    <footer>
         <p>© 2026 Сервисный центр GPS электроякорей «ЯкорьСервис». Все права защищены.</p>
         <p>Телефон / WhatsApp / Telegram / MAX: +7 (916) 796-17-46 | Email: servicemakoshark@gmail.com</p>
+        
+        <div style="margin: 16px 0;">
+            <a href="https://makoshark.ru" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; gap: 10px; color: #38bdf8; text-decoration: none; font-weight: 600; padding: 8px 16px; border-radius: 10px; background: rgba(14, 165, 233, 0.1); border: 1px solid rgba(56, 189, 248, 0.3);">
+                <!-- Мини-логотип Mako Shark рядом со ссылкой -->
+                <svg width="26" height="26" viewBox="0 0 120 120" fill="none" xmlns="http://w3.org">
+                    <circle cx="60" cy="60" r="56" fill="#051329" stroke="#38bdf8" stroke-width="5"/>
+                    <circle cx="60" cy="36" r="10" fill="#0ea5e9"/>
+                    <path d="M55 40V32L60 37L65 32V40" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    <text x="60" y="62" fill="#ffffff" font-family="sans-serif" font-size="16" font-weight="900" text-anchor="middle">MAKO</text>
+                    <text x="60" y="79" fill="#38bdf8" font-family="sans-serif" font-size="16" font-weight="900" text-anchor="middle">SHARK</text>
+                </svg>
+                <span>Официальный представитель Mako Shark в России — makoshark.ru</span>
+            </a>
+        </div>
+
         <p style="margin-top: 8px; font-size: 0.8rem;">Упоминания торговых марок Mako Shark, Haibo, Hidea, Sea-Pro, Haswing используются исключительно для указания совместимости и перечня обслуживаемой техники.</p>
     </footer>
+
 </div>
 
 </body>
