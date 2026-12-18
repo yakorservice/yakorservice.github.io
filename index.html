@@ -19,47 +19,148 @@
     <style>
         :root { --bg: #030b17; --card: rgba(11, 26, 48, 0.86); --text: #f8fafc; --muted: #94a3b8; --accent: #0ea5e9; }
         * { box-sizing: border-box; margin: 0; padding: 0; }
-        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; color: var(--text); line-height: 1.6; background-color: var(--bg); background-image: radial-gradient(ellipse at 50% 0%, rgba(14, 165, 233, 0.32) 0%, transparent 65%), linear-gradient(180deg, #041022 0%, #020813 100%); background-attachment: fixed; position: relative; }
-        /* ПРОВЕРЬТЕ XMLNS В ФОНЕ */
-        body::before { content: ""; position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: -1; background-repeat: repeat-y; background-size: 100% 420px; background-image: url("data:image/svg+xml,%3Csvg xmlns='www.w3.org/2000/svg' preserveAspectRatio='none' viewBox='0 0 1200 420'%3E%3Cdefs%3E%3Cfilter id='g'%3E%3CfeGaussianBlur stdDeviation='6' result='b'/%3E%3CfeMerge%3E%3CfeMergeNode in='b'/%3E%3CfeMergeNode in='SourceGraphic'/%3E%3C/feMerge%3E%3C/filter%3E%3C/defs%3E%3Cg filter='url(%23g)' fill='none'%3E%3Cpath d='M-20 120 Q 280 50, 580 120 T 1220 120' stroke='%2338bdf8' stroke-opacity='0.35' stroke-width='3'/%3E%3Cpath d='M-20 145 Q 320 205, 620 145 T 1220 145' stroke='%230ea5e9' stroke-opacity='0.22' stroke-width='2'/%3E%3Cpath d='M-20 310 Q 300 245, 600 310 T 1220 310' stroke='%2338bdf8' stroke-opacity='0.3' stroke-width='2.5'/%3E%3C/g%3E%3C/svg%3E"); }
-        .container { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
-        .topbar { background: rgba(6, 20, 42, 0.92); border-bottom: 1px solid rgba(56, 189, 248, 0.3); backdrop-filter: blur(10px); padding: 14px 0; position: sticky; top: 0; z-index: 100; }
-        .topbar-inner { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
-        .brand-left { display: flex; align-items: center; gap: 12px; text-decoration: none; }
-        .logo-title { font-size: 1.35rem; font-weight: 800; letter-spacing: 0.5px; color: #fff; text-transform: uppercase; line-height: 1.1; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            color: var(--text);
+            line-height: 1.6;
+            background-color: var(--bg);
+            background-image:
+                url("/waves-bg.svg"),
+                radial-gradient(ellipse at 50% 0%, rgba(14, 165, 233, 0.32) 0%, transparent 65%),
+                linear-gradient(180deg, #041022 0%, #020813 100%);
+            background-repeat: repeat-y, no-repeat, no-repeat;
+            background-size: 100% 420px, cover, cover;
+            background-attachment: fixed;
+        }
+        .container { max-width: 1060px; margin: 0 auto; padding: 0 20px; }
+
+        /* Компактная шапка: слева логотип на родном фоне, справа единый блок (доставка + вертикально контакты) */
+        .topbar {
+            padding: 14px 0;
+            border-bottom: 1px solid rgba(56, 189, 248, 0.22);
+        }
+        .topbar-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+        }
+        .brand-left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            flex-shrink: 0;
+        }
+        .logo-title { font-size: 1.4rem; font-weight: 800; letter-spacing: 0.5px; color: #fff; text-transform: uppercase; line-height: 1.1; }
         .logo-title span { color: var(--accent); }
-        .logo-sub { font-size: 0.7rem; color: #7dd3fc; letter-spacing: 0.7px; text-transform: uppercase; }
-        .topbar-badge { background: linear-gradient(135deg, rgba(14, 165, 233, 0.22), rgba(2, 132, 199, 0.3)); border: 1px solid #38bdf8; color: #fff; padding: 7px 16px; border-radius: 25px; font-size: 0.88rem; font-weight: 700; text-align: center; box-shadow: 0 0 15px rgba(14, 165, 233, 0.25); }
-        .topbar-contacts { display: flex; align-items: center; gap: 10px; }
-        .social-circle { width: 38px; height: 38px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; text-decoration: none; transition: transform 0.15s, box-shadow 0.2s; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3); }
-        .social-circle:hover { transform: translateY(-2px); box-shadow: 0 0 12px rgba(56, 189, 248, 0.6); }
+        .logo-sub { font-size: 0.72rem; color: #7dd3fc; letter-spacing: 0.7px; text-transform: uppercase; }
+
+        /* Единый правый блок (доставка по центру + контакты вертикально справа) */
+        .topbar-panel {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 18px;
+            background: linear-gradient(135deg, rgba(10, 32, 66, 0.92), rgba(7, 24, 52, 0.95));
+            border: 1.5px solid #38bdf8;
+            border-radius: 16px;
+            padding: 10px 22px;
+            box-shadow: 0 0 22px rgba(14, 165, 233, 0.25);
+        }
+        .panel-delivery-text {
+            flex: 1;
+            text-align: center;
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: #ffffff;
+            line-height: 1.3;
+        }
+        .panel-delivery-text span {
+            display: block;
+            font-size: 0.8rem;
+            font-weight: 500;
+            color: #7dd3fc;
+            margin-top: 2px;
+        }
+        /* Вертикальный столбец контактов справа внутри плашки */
+        .panel-contacts-col {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 6px;
+            padding-left: 18px;
+            border-left: 1px solid rgba(56, 189, 248, 0.28);
+            flex-shrink: 0;
+        }
+        .topbar-phone {
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 1.1rem;
+            font-weight: 800;
+            letter-spacing: 0.3px;
+            line-height: 1.1;
+            white-space: nowrap;
+        }
+        .topbar-phone:hover { color: #38bdf8; }
+        .social-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .social-circle {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            transition: transform 0.15s, box-shadow 0.2s;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+        }
+        .social-circle:hover { transform: translateY(-2px); box-shadow: 0 0 10px rgba(56, 189, 248, 0.7); }
         .sc-wa { background: #25D366; color: #fff; }
         .sc-tg { background: #2AABEE; color: #fff; }
-        .sc-max { background: #3b82f6; color: #fff; font-weight: 900; font-size: 11px; letter-spacing: -0.3px; }
-        .topbar-phone { color: #fff; text-decoration: none; font-size: 1.12rem; font-weight: 800; letter-spacing: 0.3px; margin-left: 4px; white-space: nowrap; }
-        .topbar-phone:hover { color: #38bdf8; }
-        @media (max-width: 860px) { .topbar-inner { justify-content: center; text-align: center; } .topbar-badge { order: 3; width: 100%; } }
-        .hero { text-align: center; padding: 44px 20px 42px; border-bottom: 1px solid rgba(56, 189, 248, 0.2); }
-        h1 { font-size: 2rem; line-height: 1.28; margin-bottom: 16px; }
-        .subtitle { color: #cbd5e1; font-size: 1.08rem; max-width: 780px; margin: 0 auto 26px; }
-        .warranty-notice { max-width: 780px; margin: 0 auto; padding: 16px 22px; background: rgba(245, 158, 11, 0.14); border: 1px solid #f59e0b; border-radius: 14px; color: #fcd34d; font-size: 0.95rem; text-align: left; line-height: 1.55; backdrop-filter: blur(8px); display: flex; align-items: center; gap: 18px; }
+        .sc-max { background: #3b82f6; color: #fff; font-weight: 900; font-size: 9.5px; letter-spacing: -0.3px; }
+
+        @media (max-width: 820px) {
+            .topbar-inner { flex-direction: column; }
+            .topbar-panel { width: 100%; flex-direction: column; text-align: center; }
+            .panel-contacts-col { align-items: center; padding-left: 0; border-left: none; border-top: 1px solid rgba(56, 189, 248, 0.25); padding-top: 8px; width: 100%; }
+        }
+
+        /* Главный экран (Hero) */
+        .hero { text-align: center; padding: 34px 10px 38px; border-bottom: 1px solid rgba(56, 189, 248, 0.2); }
+        h1 { font-size: 1.95rem; line-height: 1.28; margin-bottom: 14px; }
+        .subtitle { color: #cbd5e1; font-size: 1.06rem; max-width: 800px; margin: 0 auto 24px; }
+        .warranty-notice { max-width: 800px; margin: 0 auto; padding: 15px 22px; background: rgba(245, 158, 11, 0.14); border: 1px solid #f59e0b; border-radius: 14px; color: #fcd34d; font-size: 0.94rem; text-align: left; line-height: 1.55; backdrop-filter: blur(8px); display: flex; align-items: center; gap: 18px; }
         .warranty-content strong { color: #fbbf24; text-transform: uppercase; }
         @media (max-width: 540px) { .warranty-notice { flex-direction: column; text-align: center; } }
-        section { padding: 44px 0; border-bottom: 1px solid rgba(56, 189, 248, 0.2); }
-        h2 { font-size: 1.6rem; margin-bottom: 24px; color: #fff; text-align: center; letter-spacing: 0.5px; }
+
+        section { padding: 40px 0; border-bottom: 1px solid rgba(56, 189, 248, 0.2); }
+        h2 { font-size: 1.55rem; margin-bottom: 22px; color: #fff; text-align: center; letter-spacing: 0.5px; }
         .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 22px; }
         .card { background: var(--card); padding: 24px; border-radius: 14px; border: 1px solid rgba(56, 189, 248, 0.24); backdrop-filter: blur(8px); box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3); }
         .card h3 { color: #38bdf8; margin-bottom: 12px; font-size: 1.15rem; }
         ul { padding-left: 20px; color: #cbd5e1; }
         li { margin-bottom: 8px; }
-        .delivery-clean { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 40px; max-width: 920px; margin: 0 auto; padding: 10px; }
+
+        /* Раздел ДОСТАВКА без рамок и карточек */
+        .delivery-clean { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 40px; max-width: 920px; margin: 0 auto; padding: 6px 10px; }
         .delivery-col h3 { font-size: 1.05rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.8px; color: #38bdf8; margin-bottom: 12px; }
         .delivery-col p { color: #e2e8f0; font-size: 0.98rem; line-height: 1.65; margin-bottom: 10px; }
+
+        /* База знаний */
         .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 20px; }
-        .article-card img { width: 100%; height: 170px; object-fit: cover; border-radius: 8px; background: #08162b; border: 1px solid rgba(56, 189, 248, 0.2); margin-bottom: 15px; }
+        .article-banner { height: 140px; border-radius: 10px; background: linear-gradient(135deg, #06152d, #0c2752); border: 1px solid rgba(56, 189, 248, 0.3); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 14px; margin-bottom: 15px; color: #38bdf8; font-weight: 800; font-size: 0.95rem; letter-spacing: 0.5px; }
+        .article-banner span { font-size: 2rem; margin-bottom: 6px; }
         .article-card p { color: var(--muted); font-size: 0.95rem; }
-        footer { background: rgba(5, 15, 32, 0.95); padding: 36px 0 28px; color: var(--muted); font-size: 0.9rem; border-top: 1px solid rgba(56, 189, 248, 0.2); }
-        .footer-top { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 24px; padding-bottom: 24px; border-bottom: 1px solid rgba(56, 189, 248, 0.15); }
+
+        /* Подвал */
+        footer { background: rgba(5, 15, 32, 0.95); padding: 34px 0 26px; color: var(--muted); font-size: 0.9rem; border-top: 1px solid rgba(56, 189, 248, 0.25); }
+        .footer-top { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 24px; padding-bottom: 22px; border-bottom: 1px solid rgba(56, 189, 248, 0.15); }
         .footer-left { display: flex; flex-direction: column; gap: 14px; }
         .footer-brand { display: flex; align-items: center; gap: 12px; }
         .partner-link { display: inline-flex; align-items: center; gap: 10px; color: #e2e8f0; text-decoration: none; font-size: 0.9rem; font-weight: 600; padding: 8px 14px; border-radius: 10px; background: rgba(14, 165, 233, 0.12); border: 1px solid rgba(56, 189, 248, 0.3); }
@@ -67,8 +168,7 @@
         .footer-right { text-align: right; display: flex; flex-direction: column; align-items: flex-end; gap: 8px; }
         .footer-phone { color: #fff; text-decoration: none; font-size: 1.2rem; font-weight: 800; }
         .footer-mail { color: #38bdf8; text-decoration: none; font-size: 0.95rem; }
-        .footer-socials { display: flex; gap: 10px; margin-top: 4px; }
-        .footer-legal { margin-top: 18px; font-size: 0.78rem; line-height: 1.5; color: #64748b; }
+        .footer-legal { margin-top: 16px; font-size: 0.78rem; line-height: 1.5; color: #64748b; }
         @media (max-width: 680px) { .footer-right { align-items: flex-start; text-align: left; } }
     </style>
 </head>
@@ -77,25 +177,29 @@
 <header class="topbar">
     <div class="container topbar-inner">
         <a href="#" class="brand-left">
-            <img src="/logo-dealer.svg" alt="ЯкорьСервис" width="54" height="54" style="display: block; flex-shrink: 0;">
+            <img src="/logo-dealer.svg" alt="ЯкорьСервис" width="56" height="56" style="display: block; flex-shrink: 0;">
             <div>
                 <div class="logo-title">Якорь<span>Сервис</span></div>
                 <div class="logo-sub">Ремонт GPS электроякорей</div>
             </div>
         </a>
-        <div class="topbar-badge">Принимаем моторы в ремонт со всей России через ТК</div>
-        <div class="topbar-contacts">
-            <!-- ПРОВЕРЬТЕ WHATSAPP (/79167961746) -->
-            <a href="https://wa.me/79167961746" target="_blank" rel="noopener" class="social-circle sc-wa" title="WhatsApp">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/></svg>
-            </a>
-            <!-- ПРОВЕРЬТЕ TELEGRAM (/yakorservice) -->
-            <a href="https://t.me/yakorservice" target="_blank" rel="noopener" class="social-circle sc-tg" title="Telegram">
-                <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
-            </a>
-            <!-- ПРОВЕРЬТЕ MAX (/join/lw08EdRBpwRUPlAqKA86wWsZy1z9EePsd879TGUfLqM) -->
-            <a href="https://max.ru/join/lw08EdRBpwRUPlAqKA86wWsZy1z9EePsd879TGUfLqM)" target="_blank" rel="noopener" class="social-circle sc-max" title="MAX">MAX</a>
-            <a href="tel:+79167961746" class="topbar-phone">+7 (916) 796-17-46</a>
+
+        <div class="topbar-panel">
+            <div class="panel-delivery-text">
+                Принимаем моторы в ремонт со всей России через ТК
+                <span>ТК КИТ • OZON • Яндекс Доставка • СДЭК</span>
+            </div>
+            <div class="panel-contacts-col">
+                <a href="tel:+79167961746" class="topbar-phone">+7 (916) 796-17-46</a>
+                <div class="social-row">
+                    <!-- ПРОВЕРЬТЕ WHATSAPP (/79167961746) -->
+                    <a href="https://wa.me/79167961746" target="_blank" rel="noopener" class="social-circle sc-wa" title="WhatsApp">WA</a>
+                    <!-- ПРОВЕРЬТЕ TELEGRAM (/yakorservice) -->
+                    <a href="https://t.me/yakorservice" target="_blank" rel="noopener" class="social-circle sc-tg" title="Telegram">TG</a>
+                    <!-- ПРОВЕРЬТЕ MAX (/join/lw08EdRBpwRUPlAqKA86wWsZy1z9EePsd879TGUfLqM) -->
+                    <a href="https://max.ru/join/lw08EdRBpwRUPlAqKA86wWsZy1z9EePsd879TGUfLqM" target="_blank" rel="noopener" class="social-circle sc-max" title="MAX">MAX</a>
+                </div>
+            </div>
         </div>
     </div>
 </header>
@@ -105,7 +209,7 @@
         <h1>Сервис по гарантийному ремонту GPS электроякорей Mako Shark в России</h1>
         <p class="subtitle">Также выполняем негарантийный ремонт и обслуживание электроякорей <strong>Haibo, Hidea, Sea-Pro, Haswing</strong>. <strong>Компьютерная диагностика работы электромотора на профессиональном оборудовании</strong>, индивидуальное <strong>изменение алгоритма работы мотора под ваши задачи</strong>, прошивка и восстановление герметичности.</p>
         <div class="warranty-notice">
-            <img src="/makoshark.png" alt="Mako Shark" width="84" height="84" style="flex-shrink: 0; display: block; filter: drop-shadow(0 0 12px rgba(14, 165, 233, 0.45));">
+            <img src="/makoshark.png" alt="Mako Shark" width="82" height="82" style="flex-shrink: 0; display: block; filter: drop-shadow(0 0 12px rgba(14, 165, 233, 0.45));">
             <div class="warranty-content">
                 <strong>⚠️ Внимание! Гарантийный ремонт (только Mako Shark):</strong><br>
                 Перед обращением по гарантии сначала свяжитесь с вашим продавцом или дилером. Приём моторов Mako Shark по гарантии осуществляется только после согласования с продавцом или дилером. Моторы других брендов принимаются только на платный (негарантийный) ремонт.
@@ -157,20 +261,17 @@
         <h2>База знаний и примеры ремонтов</h2>
         <div class="grid-3">
             <article class="card article-card">
-                <!-- ПРОВЕРЬТЕ XMLNS -->
-                <img src="data:image/svg+xml,%3Csvg xmlns='www.w3.org/2000/svg' width='600' height='340' viewBox='0 0 600 340'%3E%3Crect width='600' height='340' fill='%2308162b'/%3E%3Ccircle cx='300' cy='150' r='55' stroke='%230ea5e9' stroke-width='3' fill='none'/%3E%3Cpolygon points='300,108 310,150 300,142 290,150' fill='%23ef4444'/%3E%3Cpolygon points='300,192 310,150 300,158 290,150' fill='%2394a3b8'/%3E%3Ctext x='300' y='255' fill='%2338bdf8' font-family='sans-serif' font-size='20' font-weight='bold' text-anchor='middle'%3EРЕМОНТ ВНЕШНИХ КОМПАСОВ%3C/text%3E%3C/svg%3E" alt="Ремонт внешнего компаса и ошибка высокое магнитное поле">
+                <div class="article-banner"><span>🧭</span>РЕМОНТ ВНЕШНИХ КОМПАСОВ</div>
                 <h3>Ошибка «Высокое магнитное поле»: причины и решение</h3>
                 <p>Разбираем, почему GPS-якорь теряет курс, как влияют помехи по шине датчика и как проводится аппаратный ремонт и калибровка магнитометра.</p>
             </article>
             <article class="card article-card">
-                <!-- ПРОВЕРЬТЕ XMLNS -->
-                <img src="data:image/svg+xml,%3Csvg xmlns='www.w3.org/2000/svg' width='600' height='340' viewBox='0 0 600 340'%3E%3Crect width='600' height='340' fill='%2308162b'/%3E%3Cpath d='M180 150 Q 240 100, 300 150 T 420 150' stroke='%230ea5e9' stroke-width='4' fill='none'/%3E%3Ccircle cx='300' cy='150' r='10' fill='%2338bdf8'/%3E%3Ctext x='300' y='255' fill='%2338bdf8' font-family='sans-serif' font-size='20' font-weight='bold' text-anchor='middle'%3EУСТРАНЕНИЕ РЫСКАНЬЯ В ШТИЛЬ%3C/text%3E%3C/svg%3E" alt="Рысканье электроякоря в штиль">
+                <div class="article-banner"><span>〰️</span>УСТРАНЕНИЕ РЫСКАНЬЯ В ШТИЛЬ</div>
                 <h3>Почему электроякорь рыскает в штиль на точке</h3>
                 <p>Причины постоянных подруливаний при отсутствии ветра: люфты рулевого узла, настройка скорости поворота головы и работа алгоритма удержания.</p>
             </article>
             <article class="card article-card">
-                <!-- ПРОВЕРЬТЕ XMLNS -->
-                <img src="data:image/svg+xml,%3Csvg xmlns='www.w3.org/2000/svg' width='600' height='340' viewBox='0 0 600 340'%3E%3Crect width='600' height='340' fill='%2308162b'/%3E%3Crect x='245' y='100' width='110' height='100' rx='10' stroke='%230ea5e9' stroke-width='3' fill='none'/%3E%3Cpath d='M275 150 L295 150 L305 130 L315 170 L325 150' stroke='%2338bdf8' stroke-width='3' fill='none'/%3E%3Ctext x='300' y='255' fill='%2338bdf8' font-family='sans-serif' font-size='20' font-weight='bold' text-anchor='middle'%3EРЕМОНТ ПЛАТ И ДВИГАТЕЛЕЙ%3C/text%3E%3C/svg%3E" alt="Ошибка двигателя и ремонт платы управления">
+                <div class="article-banner"><span>⚡</span>РЕМОНТ ПЛАТ И ДВИГАТЕЛЕЙ</div>
                 <h3>Ошибка двигателя и ремонт плат Mako Shark / Haibo / Sea-Pro</h3>
                 <p>Диагностика силовых каскадов управления мотором, замена пробитых ключей и защита электроники от конденсата.</p>
             </article>
@@ -198,6 +299,23 @@
             <div class="footer-right">
                 <a href="tel:+79167961746" class="footer-phone">+7 (916) 796-17-46</a>
                 <a href="mailto:servicemakoshark@gmail.com" class="footer-mail">servicemakoshark@gmail.com</a>
-                <div class="footer-socials">
+                <div class="social-row" style="margin-top: 4px;">
                     <!-- ПРОВЕРЬТЕ WHATSAPP (/79167961746) -->
-                    <a href="https://wa.me/79167961746" target="_blank" rel="noopener" class="social-circle sc-wa" title="
+                    <a href="https://wa.me/79167961746" target="_blank" rel="noopener" class="social-circle sc-wa" title="WhatsApp">WA</a>
+                    <!-- ПРОВЕРЬТЕ TELEGRAM (/yakorservice) -->
+                    <a href="https://t.me/yakorservice" target="_blank" rel="noopener" class="social-circle sc-tg" title="Telegram">TG</a>
+                    <!-- ПРОВЕРЬТЕ MAX (/join/lw08EdRBpwRUPlAqKA86wWsZy1z9EePsd879TGUfLqM) -->
+                    <a href="https://max.ru/join/lw08EdRBpwRUPlAqKA86wWsZy1z9EePsd879TGUfLqM)" target="_blank" rel="noopener" class="social-circle sc-max" title="MAX">MAX</a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-legal">
+            <p>© 2026 Сервисный центр GPS электроякорей «ЯкорьСервис». Все права защищены.</p>
+            <p style="margin-top: 6px;">Обращаем ваше внимание на то, что данный интернет-сайт носит исключительно информационный характер и ни при каких условиях не является публичной офертой. Пользуясь сайтом и связываясь через указанные мессенджеры и контакты, Вы даете согласие на обработку Ваших персональных данных для целей консультации и оказания услуг.</p>
+            <p style="margin-top: 6px;">Упоминания торговых марок Mako Shark, Haibo, Hidea, Sea-Pro, Haswing используются исключительно для указания совместимости и перечня обслуживаемой техники.</p>
+        </div>
+    </div>
+</footer>
+
+</body>
+</html>
