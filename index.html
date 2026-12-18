@@ -60,7 +60,7 @@
             background-color: var(--bg);
             background-image: 
                 radial-gradient(ellipse at 50% 0%, rgba(14, 165, 233, 0.28) 0%, transparent 65%),
-                url("data:image/svg+xml,%3Csvg xmlns='http://w3.org' width='160' height='60' viewBox='0 0 160 60'%3E%3Cpath d='M0 15 Q 40 3, 80 15 T 160 15' fill='none' stroke='%230ea5e9' stroke-opacity='0.16' stroke-width='2.2'/%3E%3Cpath d='M0 35 Q 40 23, 80 35 T 160 35' fill='none' stroke='%2338bdf8' stroke-opacity='0.12' stroke-width='2'/%3E%3Cpath d='M0 55 Q 40 43, 80 55 T 160 55' fill='none' stroke='%230284c7' stroke-opacity='0.15' stroke-width='2.2'/%3E%3C/svg%3E");
+                url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='60' viewBox='0 0 160 60'%3E%3Cpath d='M0 15 Q 40 3, 80 15 T 160 15' fill='none' stroke='%230ea5e9' stroke-opacity='0.16' stroke-width='2.2'/%3E%3Cpath d='M0 35 Q 40 23, 80 35 T 160 35' fill='none' stroke='%2338bdf8' stroke-opacity='0.12' stroke-width='2'/%3E%3Cpath d='M0 55 Q 40 43, 80 55 T 160 55' fill='none' stroke='%230284c7' stroke-opacity='0.15' stroke-width='2.2'/%3E%3C/svg%3E");
             background-attachment: fixed;
         }
         .container { max-width: 960px; margin: 0 auto; padding: 20px; }
@@ -228,7 +228,7 @@
     <header>
         <!-- Логотип: GPS-электроякорь -->
         <div class="logo-box">
-            <svg width="48" height="48" viewBox="0 0 64 64" fill="none" xmlns="http://w3.org">
+            <svg width="48" height="48" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
                 <circle cx="32" cy="32" r="29" fill="#061224" stroke="#0ea5e9" stroke-width="2.5"/>
                 <path d="M23 11C28.5 7.5 35.5 7.5 41 11" stroke="#38bdf8" stroke-width="2.2" stroke-linecap="round"/>
                 <path d="M26.5 14.5C30 12.2 34 12.2 37.5 14.5" stroke="#0ea5e9" stroke-width="2" stroke-linecap="round"/>
@@ -253,7 +253,7 @@
         
         <div class="warranty-notice">
             <!-- Круглый логотип Mako Shark -->
-            <svg class="mako-round-logo" width="76" height="76" viewBox="0 0 120 120" fill="none" xmlns="http://w3.org">
+            <svg class="mako-round-logo" width="76" height="76" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
                 <circle cx="60" cy="60" r="57" fill="#051329" stroke="#38bdf8" stroke-width="3"/>
                 <circle cx="60" cy="60" r="44" fill="none" stroke="#0ea5e9" stroke-width="1.2" stroke-opacity="0.6"/>
                 <path d="M18 76 Q 39 68, 60 76 T 102 76" fill="none" stroke="#0ea5e9" stroke-opacity="0.35" stroke-width="2"/>
@@ -312,31 +312,39 @@
         </div>
     </section>
 
-    <section>
+      <section>
         <h2>География работы и отправка в ремонт</h2>
-        <d            <!-- Легкая обзорная карта Москвы -->
+        <div class="card">
+            <ul>
+                <li><strong>Регион мастерской:</strong> <strong>Москва и Московская область</strong> (удобный логистический узел — быстрая доставка из любого города России).</li>
+                <li><strong>1. Предварительная консультация:</strong> Напишите в Telegram, WhatsApp, MAX или позвоните по номеру <strong>+7 (916) 796-17-46</strong>. Опишите симптомы или пришлите видео ошибки с пульта/приложения (для гарантийных случаев Mako Shark — после согласования с продавцом или дилером).</li>
+                <li><strong>2. Согласование адреса доставки:</strong> Принимаем моторы и отдельные блоки (головы, педали, внешние компасы) через СДЭК, Деловые Линии, ПЭК или Яндекс Доставку. <strong>Точные данные получателя и адрес терминала/ПВЗ высылаем лично перед отправкой</strong> после согласования поломки.</li>
+                <li><strong>3. Диагностика и ремонт:</strong> Проводим стендовую проверку, согласовываем стоимость работ (для негарантийных случаев) и отправляем мотор обратно с видеоотчетом.</li>
+            </ul>
             <div style="margin-top: 16px; border-radius: 10px; overflow: hidden; border: 1px solid rgba(56, 189, 248, 0.25);">
-                <iframe width="100%" height="180" frameborder="0" scrolling="no" src="https://www.openstreetmap.org/export/embed.html?bbox=37.35%2C55.55%2C37.88%2C55.92&layer=mapnik)." style="display: block;"></iframe>
+                <iframe width="100%" height="180" frameborder="0" scrolling="no" src="https://openstreetmap.org" style="display: block;"></iframe>
             </div>
+        </div>
     </section>
+
 
     <section>
         <h2>База знаний и примеры ремонтов</h2>
         <div class="grid-2">
             <article class="card article-card">
-                <img src="data:image/svg+xml,%3Csvg xmlns='http://w3.org' width='600' height='340' viewBox='0 0 600 340'%3E%3Crect width='600' height='340' fill='%2308162b'/%3E%3Ccircle cx='300' cy='150' r='55' stroke='%230ea5e9' stroke-width='3' fill='none'/%3E%3Cpolygon points='300,108 310,150 300,142 290,150' fill='%23ef4444'/%3E%3Cpolygon points='300,192 310,150 300,158 290,150' fill='%2394a3b8'/%3E%3Ctext x='300' y='255' fill='%2338bdf8' font-family='sans-serif' font-size='20' font-weight='bold' text-anchor='middle'%3EРЕМОНТ ВНЕШНИХ КОМПАСОВ%3C/text%3E%3C/svg%3E" alt="Ремонт внешнего компаса и ошибка высокое магнитное поле">
+                <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='340' viewBox='0 0 600 340'%3E%3Crect width='600' height='340' fill='%2308162b'/%3E%3Ccircle cx='300' cy='150' r='55' stroke='%230ea5e9' stroke-width='3' fill='none'/%3E%3Cpolygon points='300,108 310,150 300,142 290,150' fill='%23ef4444'/%3E%3Cpolygon points='300,192 310,150 300,158 290,150' fill='%2394a3b8'/%3E%3Ctext x='300' y='255' fill='%2338bdf8' font-family='sans-serif' font-size='20' font-weight='bold' text-anchor='middle'%3EРЕМОНТ ВНЕШНИХ КОМПАСОВ%3C/text%3E%3C/svg%3E" alt="Ремонт внешнего компаса и ошибка высокое магнитное поле">
                 <h3>Ошибка «Высокое магнитное поле»: причины и решение</h3>
                 <p>Разбираем, почему GPS-якорь теряет курс, как влияют помехи по шине датчика и как проводится аппаратный ремонт и калибровка магнитометра.</p>
             </article>
 
             <article class="card article-card">
-                <img src="data:image/svg+xml,%3Csvg xmlns='http://w3.org' width='600' height='340' viewBox='0 0 600 340'%3E%3Crect width='600' height='340' fill='%2308162b'/%3E%3Cpath d='M180 150 Q 240 100, 300 150 T 420 150' stroke='%230ea5e9' stroke-width='4' fill='none'/%3E%3Ccircle cx='300' cy='150' r='10' fill='%2338bdf8'/%3E%3Ctext x='300' y='255' fill='%2338bdf8' font-family='sans-serif' font-size='20' font-weight='bold' text-anchor='middle'%3EУСТРАНЕНИЕ РЫСКАНЬЯ В ШТИЛЬ%3C/text%3E%3C/svg%3E" alt="Рысканье электроякоря в штиль">
+                <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='340' viewBox='0 0 600 340'%3E%3Crect width='600' height='340' fill='%2308162b'/%3E%3Cpath d='M180 150 Q 240 100, 300 150 T 420 150' stroke='%230ea5e9' stroke-width='4' fill='none'/%3E%3Ccircle cx='300' cy='150' r='10' fill='%2338bdf8'/%3E%3Ctext x='300' y='255' fill='%2338bdf8' font-family='sans-serif' font-size='20' font-weight='bold' text-anchor='middle'%3EУСТРАНЕНИЕ РЫСКАНЬЯ В ШТИЛЬ%3C/text%3E%3C/svg%3E" alt="Рысканье электроякоря в штиль">
                 <h3>Почему электроякорь рыскает в штиль на точке</h3>
                 <p>Причины постоянных подруливаний при отсутствии ветра: люфты рулевого узла, настройка скорости поворота головы и работа алгоритма удержания.</p>
             </article>
 
             <article class="card article-card">
-                <img src="data:image/svg+xml,%3Csvg xmlns='http://w3.org' width='600' height='340' viewBox='0 0 600 340'%3E%3Crect width='600' height='340' fill='%2308162b'/%3E%3Crect x='245' y='100' width='110' height='100' rx='10' stroke='%230ea5e9' stroke-width='3' fill='none'/%3E%3Cpath d='M275 150 L295 150 L305 130 L315 170 L325 150' stroke='%2338bdf8' stroke-width='3' fill='none'/%3E%3Ctext x='300' y='255' fill='%2338bdf8' font-family='sans-serif' font-size='20' font-weight='bold' text-anchor='middle'%3EРЕМОНТ ПЛАТ И ДВИГАТЕЛЕЙ%3C/text%3E%3C/svg%3E" alt="Ошибка двигателя и ремонт платы управления">
+                <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg/2000/svg' width='600' height='340' viewBox='0 0 600 340'%3E%3Crect width='600' height='340' fill='%2308162b'/%3E%3Crect x='245' y='100' width='110' height='100' rx='10' stroke='%230ea5e9' stroke-width='3' fill='none'/%3E%3Cpath d='M275 150 L295 150 L305 130 L315 170 L325 150' stroke='%2338bdf8' stroke-width='3' fill='none'/%3E%3Ctext x='300' y='255' fill='%2338bdf8' font-family='sans-serif' font-size='20' font-weight='bold' text-anchor='middle'%3EРЕМОНТ ПЛАТ И ДВИГАТЕЛЕЙ%3C/text%3E%3C/svg%3E" alt="Ошибка двигателя и ремонт платы управления">
                 <h3>Ошибка двигателя и ремонт плат Mako Shark / Haibo / Sea-Pro</h3>
                 <p>Диагностика силовых каскадов управления мотором, замена пробитых ключей и защита электроники от конденсата.</p>
             </article>
@@ -350,7 +358,7 @@
         <div style="margin: 16px 0;">
             <a href="https://makoshark.ru" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; gap: 10px; color: #38bdf8; text-decoration: none; font-weight: 600; padding: 8px 16px; border-radius: 10px; background: rgba(14, 165, 233, 0.1); border: 1px solid rgba(56, 189, 248, 0.3);">
                 <!-- Мини-логотип Mako Shark рядом со ссылкой -->
-                <svg width="26" height="26" viewBox="0 0 120 120" fill="none" xmlns="http://w3.org">
+                <svg width="26" height="26" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
                     <circle cx="60" cy="60" r="56" fill="#051329" stroke="#38bdf8" stroke-width="5"/>
                     <circle cx="60" cy="36" r="10" fill="#0ea5e9"/>
                     <path d="M55 40V32L60 37L65 32V40" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
