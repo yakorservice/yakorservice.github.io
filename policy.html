@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Политика конфиденциальности — ЯкорьСервис</title>
+  <meta name="robots" content="noindex, follow">
+  <link rel="icon" type="image/png" href="favicon.png">
+  <style>
+    :root {
+      --bg-top: #08233e;
+      --bg-mid: #0c3559;
+      --bg-bottom: #06182c;
+      --card-bg: rgba(11, 43, 74, 0.72);
+      --card-border: rgba(86, 178, 255, 0.22);
+      --accent: #38bdf8;
+      --accent-hover: #7dd3fc;
+      --text-main: #f1f5f9;
+      --text-muted: #cbd5e1;
+      --text-dim: #94a3b8;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
+      background: linear-gradient(180deg, var(--bg-top) 0%, var(--bg-mid) 45%, var(--bg-bottom) 100%);
+      color: var(--text-main);
+      line-height: 1.65;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+
+    a:hover {
+      color: var(--accent-hover);
+      text-decoration: underline;
+    }
+
+    /* Шапка */
+    header {
+      background: rgba(5, 22, 40, 0.85);
+      border-bottom: 1px solid var(--card-border);
+      padding: 16px 24px;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      backdrop-filter: blur(8px);
+    }
+
+    .header-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      flex-direction: column;
+      text-decoration: none !important;
+    }
+
+    .brand-title {
+      font-size: 1.2rem;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      color: #ffffff;
+    }
+
+    .brand-title span {
+      color: var(--accent);
+    }
+
+    .brand-sub {
+      font-size: 0.72rem;
+      color: var(--text-dim);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 16px;
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      border-radius: 8px;
+      color: #ffffff;
+      font-size: 0.9rem;
+      font-weight: 500;
+      text-decoration: none !important;
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .back-btn:hover {
+      background: rgba(56, 189, 248, 0.25);
+      border-color: var(--accent);
+    }
+
+    /* Основной контейнер */
+    main {
+      max-width: 960px;
+      width: 100%;
+      margin: 36px auto;
+      padding: 0 20px;
+      flex: 1;
+    }
+
+    .policy-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 14px;
+      padding: 36px 40px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.28);
+    }
+
+    h1 {
+      font-size: 1.75rem;
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 10px;
+      line-height: 1.3;
+    }
+
+    .doc-meta {
+      font-size: 0.88rem;
+      color: var(--text-dim);
+      margin-bottom: 28px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    h2 {
+      font-size: 1.18rem;
+      font-weight: 600;
+      color: var(--accent);
+      margin-top: 28px;
+      margin-bottom: 12px;
+    }
+
+    p {
+      color: var(--text-muted);
+      margin-bottom: 12px;
+      font-size: 0.96rem;
+    }
+
+    ul {
+      margin: 10px 0 16px 22px;
+      color: var(--text-muted);
+      font-size: 0.96rem;
+    }
+
+    li {
+      margin-bottom: 8px;
+    }
+
+    li::marker {
+      color: var(--accent);
+    }
+
+    .highlight-box {
+      background: rgba(5, 22, 40, 0.6);
+      border-left: 3px solid var(--accent);
+      padding: 14px 18px;
+      border-radius: 0 8px 8px 0;
+      margin: 16px 0;
+    }
+
+    .highlight-box p {
+      margin-bottom: 6px;
+    }
+
+    .highlight-box p:last-child {
+      margin-bottom: 0;
+    }
+
+    strong {
+      color: #ffffff;
+      font-weight: 600;
+    }
+
+    /* Подвал */
+    footer {
+      background: #041221;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 24px 20px;
+      margin-top: 40px;
+    }
+
+    .footer-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 0.85rem;
+      color: var(--text-dim);
+    }
+
+    @media (max-width: 640px) {
+      .policy-card {
+        padding: 24px 20px;
+      }
+
+      h1 {
+        font-size: 1.4rem;
+      }
+
+      h2 {
+        font-size: 1.08rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="header-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-title">ЯКОРЬ<span>СЕРВИС</span></span>
+        <span class="brand-sub">Ремонт GPS электроякорей</span>
+      </a>
+      <a href="index.html" class="back-btn">← На главную</a>
+    </div>
+  </header>
+
+  <main>
+    <article class="policy-card">
+      <h1>Политика в отношении обработки персональных данных</h1>
+      <div class="doc-meta">
+        Редакция от 19.12.2026 г. &nbsp;•&nbsp; Сайт: <a href="https://github.io">yakorservice.github.io</a>
+      </div>
+
+      <h2>1. Общие положения</h2>
+      <p>
+        Настоящая политика обработки персональных данных составлена в соответствии с требованиями Федерального закона от 27.07.2006 № 152-ФЗ «О персональных данных» и определяет порядок обработки персональных данных и меры по обеспечению их безопасности, предпринимаемые физическим лицом, применяющим специальный налоговый режим «Налог на профессиональный доход» (самозанятым): <strong>[Фамилия Имя Отчество полностью]</strong>, ИНН <strong>[Ваш ИНН]</strong> (далее — Оператор).
+      </p>
+      <p>
+        1.1. Настоящая Политика применяется ко всей информации, которую Оператор может получить о посетителях веб-сайта <strong>https://github.io</strong> (далее — Сайт), а также при обращении Пользователей по указанным на Сайте контактным данным (телефон, электронная почта, мессенджеры WhatsApp и Telegram).
+      </p>
+      <p>
+        1.2. Направляя обращение Оператору по телефону, электронной почте или в мессенджерах с целью получения консультации, диагностики или ремонта оборудования, Пользователь выражает свое согласие с настоящей Политикой и указанными в ней условиями обработки его персональных данных.
+      </p>
+
+      <h2>2. Какие персональные данные обрабатываются</h2>
+      <p>
+        Оператор обрабатывает минимальный объем данных, который Пользователь добровольно сообщает при обращении для оказания услуг по ремонту и организации доставки оборудования:
+      </p>
+      <ul>
+        <li>фамилия, имя, отчество;</li>
+        <li>номер контактного телефона;</li>
+        <li>адрес электронной почты или никнейм (идентификатор) в мессенджере;</li>
+        <li>адрес доставки, индекс, город, адрес пункта выдачи заказов или терминала транспортной компании (для приёма и обратной отправки оборудования);</li>
+        <li>сведения об оборудовании (модель, серийный номер, описание неисправности).</li>
+      </ul>
+      <p>
+        На Сайте не используются формы регистрации, онлайн-оплаты и системы веб-аналитики, осуществляющие сбор файлов cookie и персонализированных технических данных.
+      </p>
+
+      <h2>3. Цели обработки персональных данных</h2>
+      <p>Оператор обрабатывает персональные данные Пользователя исключительно в следующих целях:</p>
+      <ul>
+        <li>консультирование Пользователя по вопросам диагностики, стоимости и сроков ремонта лодочных электромоторов и GPS-электроякорей;</li>
+        <li>приемка оборудования в ремонт, проведение диагностических и ремонтных работ, согласование их хода с Пользователем;</li>
+        <li>оформление отправлений и накладных в транспортных компаниях и службах доставки (СДЭК, ТК КИТ, Яндекс Доставка, OZON и др.) для получения оборудования от Пользователя и его возврата после ремонта;</li>
+        <li>формирование чеков в приложении «Мой налог» в соответствии с Федеральным законом № 422-ФЗ.</li>
+      </ul>
+
+      <h2>4. Правовые основания обработки персональных данных</h2>
+      <p>Правовыми основаниями обработки персональных данных являются:</p>
+      <ul>
+        <li>ст. 24 Конституции Российской Федерации;</li>
+        <li>Федеральный закон от 27.07.2006 № 152-ФЗ «О персональных данных»;</li>
+        <li>Федеральный закон от 27.11.2018 № 422-ФЗ «О проведении эксперимента по установлению специального налогового режима "Налог на профессиональный доход"»;</li>
+        <li>согласие Пользователя на обработку его персональных данных, выраженное путем добровольного направления обращения Оператору по указанным на Сайте контактам и передачи сведений для оформления доставки и ремонта.</li>
+      </ul>
+
+      <h2>5. Порядок хранения, защиты и передачи данных третьим лицам</h2>
+      <p>
+        5.1. Оператор обеспечивает сохранность персональных данных и принимает все разумные организационные и технические меры для защиты их от неправомерного доступа, уничтожения, изменения или распространения.
+      </p>
+      <p>
+        5.2. Персональные данные Пользователя не передаются третьим лицам, за исключением случаев, прямо необходимых для исполнения обязательств перед Пользователем:
+      </p>
+      <ul>
+        <li>передача ФИО, номера телефона и адреса пункта выдачи / терминала в службы доставки и транспортные компании (СДЭК, ТК КИТ, Яндекс Доставка, OZON и др.) исключительно для пересылки оборудования;</li>
+        <li>случаи, установленные действующим законодательством Российской Федерации.</li>
+      </ul>
+      <p>
+        5.3. Срок обработки персональных данных определяется достижением целей, для которых они были собраны (завершение ремонта, возврат оборудования и закрытие расчетов), либо до момента отзыва Пользователем согласия на обработку персональных данных.
+      </p>
+
+      <h2>6. Права Пользователя и контакты Оператора</h2>
+      <p>
+        6.1. Пользователь вправе в любой момент запросить информацию об обработке своих персональных данных, потребовать их уточнения, блокирования или уничтожения, а также отозвать согласие на их обработку.
+      </p>
+      <p>6.2. Для реализации своих прав Пользователь может направить обращение Оператору в свободной форме по следующим контактам:</p>
+      <div class="highlight-box">
+        <p><strong>Оператор:</strong> Головня Вячеслав Геннадьевич (самозанятый, ИНН 320401742850)</p>
+        <p><strong>Электронная почта:</strong> <a href="mailto:servicemakoshark@gmail.com">servicemakoshark@gmail.com</a></p>
+        <p><strong>Телефон / мессенджеры:</strong> <a href="tel:+79167961746">+7 (916) 796-17-46</a></p>
+      </div>
+
+      <h2>7. Заключительные положения</h2>
+      <p>
+        7.1. Оператор вправе вносить изменения в настоящую Политику без предварительного уведомления Пользователей. Актуальная версия Политики всегда размещена на Сайте в свободном доступе.
+      </p>
+    </article>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <div>© 2026 Сервисный центр GPS электроякорей «ЯкорьСервис». Все права защищены.</div>
+      <div><a href="index.html">← Вернуться на сайт</a></div>
+    </div>
+  </footer>
+
+</body>
+</html>
