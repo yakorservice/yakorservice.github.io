@@ -1,346 +1,460 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="icon" type="image/svg+xml" href="/logo-dealer.svg">
-    <title>ЯкорьСервис — Ремонт GPS электроякорей Mako Shark, ремонт Haibo, Hidea, Sea-Pro, Haswing</title>
-    <meta name="description" content="ЯкорьСервис — сервисный центр по гарантийному ремонту GPS электроякорей Mako Shark в России (по согласованию с продавцом или дилером). Негарантийный ремонт электроякорей Haibo, Hidea, Sea-Pro, Haswing. Компьютерная диагностика, устранение ошибки высокое магнитное поле, ошибка двигателя, рысканье в штиль, ремонт внешних компасов.">
-    <meta name="keywords" content="ЯкорьСервис, ремонт Mako Shark, гарантийный ремонт Mako Shark, ремонт электроякорей Haibo, Hidea, Sea-Pro, Haswing, ошибка высокое магнитное поле, ошибка двигателя электроякорь, рысканье в штиль, ремонт внешнего компаса электроякоря">
-    <meta property="og:title" content="ЯкорьСервис — Ремонт GPS электроякорей по всей России">
-    <meta property="og:description" content="Гарантийный сервис Mako Shark. Компьютерная диагностика и ремонт Haibo, Hidea, Sea-Pro, Haswing. Устранение ошибок компаса, двигателя и рысканья.">
-    <meta property="og:type" content="website">
-    <!-- ПРОВЕРЬТЕ АДРЕС САЙТА -->
-    <meta property="og:url" content="https://yakorservice.github.io/">
-    <!-- ПРОВЕРЬТЕ SCHEMA.ORG И АДРЕС САЙТА -->
-    <script type="application/ld+json">
-        {"@context":"https://schema.org","@type":"RepairShop","name":"ЯкорьСервис — Сервис ремонта GPS электроякорей","description":"Гарантийный ремонт GPS электроякорей Mako Shark в России по согласованию с дилером. Негарантийный ремонт электроякорей Haibo, Hidea, Sea-Pro, Haswing.","telephone":"+79167961746","email":"servicemakoshark@gmail.com","url":"https://yakorservice.github.io/","address":{"@type":"PostalAddress","addressRegion":"Московская область, Ленинский г.о., пос. Володарского","addressCountry":"RU"},"areaServed":"RU"}
-</script>
-    <style>
-        :root { --card: rgba(14, 42, 82, 0.64); --text: #f8fafc; --muted: #cbd5e1; --accent: #38bdf8; }
-        * { box-sizing: border-box; margin: 0; padding: 0; }
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-            color: var(--text);
-            line-height: 1.5;
-            background-color: #0b264d;
-            background-image:
-                url("/waves-bg.svg"),
-                radial-gradient(ellipse at 50% 0%, rgba(56, 189, 248, 0.42) 0%, transparent 70%),
-                linear-gradient(180deg, #0f3263 0%, #091e3d 100%);
-            background-repeat: repeat-y, no-repeat, no-repeat;
-            background-size: 100% 420px, cover, cover;
-            background-attachment: fixed;
-        }
-        .container { max-width: 1280px; margin: 0 auto; padding: 0 28px; }
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/svg+xml" href="/logo-dealer.svg">
+  <title>Мастерская ЯкорьСервис — Ремонт GPS электроякорей Mako Shark, Haibo, Hidea, Sea-Pro, Haswing</title>
+  <meta name="description" content="Мастерская ЯкорьСервис — гарантийный ремонт GPS электроякорей Mako Shark в России (по согласованию с продавцом или дилером). Негарантийный ремонт электроякорей Haibo, Hidea, Sea-Pro, Haswing. Компьютерная диагностика, устранение ошибки высокое магнитное поле, ошибка двигателя, рысканье в штиль, ремонт внешних компасов.">
+  <meta name="keywords" content="Мастерская ЯкорьСервис, ЯкорьСервис, ремонт Mako Shark, гарантийный ремонт Mako Shark, ремонт электроякорей Haibo, Hidea, Sea-Pro, Haswing, ошибка высокое магнитное поле, ошибка двигателя электроякорь, рысканье в штиль, ремонт внешнего компаса электроякоря">
 
-        /* Прозрачная верхняя полоса на всю ширину экрана (волны видны сквозь неё) */
-        .topbar {
-            width: 100%;
-            background: rgba(5, 18, 38, 0.68);
-            border-bottom: 1.5px solid rgba(56, 189, 248, 0.4);
-            display: flex;
-            align-items: stretch;
-            min-height: 112px;
-        }
-        .topbar-left-zone {
-            padding: 12px 36px;
-            display: flex;
-            align-items: center;
-            flex-shrink: 0;
-        }
-        .brand-left {
-            display: flex;
-            align-items: center;
-            gap: 16px;
-            text-decoration: none;
-        }
-        .logo-title { font-size: 1.62rem; font-weight: 800; letter-spacing: 0.5px; color: #fff; text-transform: uppercase; line-height: 1.1; }
-        .logo-title span { color: var(--accent); }
-		.logo-top {
-  font-size: 0.72rem;
-  font-weight: 700;
-  color: #7dd3fc;
-  letter-spacing: 2.2px;
-  text-transform: uppercase;
-  line-height: 1;
-  margin-bottom: 3px;
-}
-.logo-title {
-  font-size: 1.62rem;
-  font-weight: 800;
-  letter-spacing: 0.5px;
-  color: #fff;
-  text-transform: uppercase;
-  line-height: 1.05;
-}
-        .logo-sub { font-size: 0.78rem; color: #bae6fd; letter-spacing: 0.7px; text-transform: uppercase; margin-top: 2px; }
+  <meta property="og:title" content="Мастерская ЯкорьСервис — Ремонт GPS электроякорей по всей России">
+  <meta property="og:description" content="Гарантийный ремонт Mako Shark по согласованию с дилером. Компьютерная диагностика и ремонт Haibo, Hidea, Sea-Pro, Haswing. Устранение ошибок компаса, двигателя и рысканья.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://yakorservice.github.io/">
 
-        .topbar-panel {
-            flex: 1;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 24px;
-            background: linear-gradient(135deg, rgba(24, 72, 138, 0.62) 0%, rgba(32, 92, 173, 0.68) 100%);
-            border-left: 1.5px solid rgba(56, 189, 248, 0.45);
-            padding: 14px 40px;
-        }
-        .panel-delivery-text {
-            flex: 1;
-            text-align: center;
-            font-size: 1.32rem;
-            font-weight: 800;
-            color: #ffffff;
-            line-height: 1.28;
-            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
-        }
-        .panel-delivery-text span {
-            display: block;
-            font-size: 0.94rem;
-            font-weight: 600;
-            color: #e0f2fe;
-            margin-top: 4px;
-        }
-        .panel-contacts-col {
-            display: flex;
-            flex-direction: column;
-            align-items: flex-end;
-            gap: 8px;
-            padding-left: 28px;
-            border-left: 1px solid rgba(224, 242, 254, 0.28);
-            flex-shrink: 0;
-        }
-        .topbar-phone {
-            color: #ffffff;
-            text-decoration: none;
-            font-size: 1.26rem;
-            font-weight: 800;
-            letter-spacing: 0.3px;
-            line-height: 1.1;
-            white-space: nowrap;
-        }
-        .topbar-phone:hover { color: #7dd3fc; }
-        .social-row { display: flex; align-items: center; gap: 12px; }
-        .social-circle {
-            width: 36px;
-            height: 36px;
-            border-radius: 50%;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            text-decoration: none;
-            transition: transform 0.15s, box-shadow 0.2s;
-            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
-        }
-        .social-circle:hover { transform: translateY(-2px); box-shadow: 0 0 12px rgba(255, 255, 255, 0.65); }
-        .sc-wa { background: #25D366; color: #fff; }
-        .sc-tg { background: #2AABEE; color: #fff; }
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "RepairShop",
+    "name": "Мастерская «ЯкорьСервис» — Ремонт GPS электроякорей",
+    "description": "Гарантийный ремонт GPS электроякорей Mako Shark в России по согласованию с дилером. Негарантийный ремонт электроякорей Haibo, Hidea, Sea-Pro, Haswing.",
+    "telephone": "+79167961746",
+    "email": "servicemakoshark@gmail.com",
+    "url": "https://yakorservice.github.io/",
+    "address": {
+      "@type": "PostalAddress",
+      "addressRegion": "Московская область, Ленинский г.о., пос. Володарского",
+      "addressCountry": "RU"
+    },
+    "areaServed": "RU"
+  }
+  </script>
 
-        @media (max-width: 920px) {
-            .topbar { flex-direction: column; }
-            .topbar-left-zone { justify-content: center; padding: 14px 20px; }
-            .topbar-panel { flex-direction: column; text-align: center; border-left: none; border-top: 1px solid rgba(56, 189, 248, 0.35); padding: 16px 20px; }
-            .panel-contacts-col { align-items: center; padding-left: 0; border-left: none; border-top: 1px solid rgba(224, 242, 254, 0.2); padding-top: 10px; width: 100%; }
-        }
+  <style>
+    :root {
+      --card: rgba(14, 42, 82, 0.64);
+      --text: #f8fafc;
+      --muted: #cbd5e1;
+      --accent: #38bdf8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      color: var(--text);
+      line-height: 1.5;
+      background-color: #0b264d;
+      background-image:
+        url("/waves-bg.svg"),
+        radial-gradient(ellipse at 50% 0%, rgba(56, 189, 248, 0.42) 0%, transparent 70%),
+        linear-gradient(180deg, #0f3263 0%, #091e3d 100%);
+      background-repeat: repeat-y, no-repeat, no-repeat;
+      background-size: 100% 420px, cover, cover;
+      background-attachment: fixed;
+    }
+    .container { max-width: 1280px; margin: 0 auto; padding: 0 28px; }
 
-        .hero { text-align: center; padding: 26px 10px 30px; border-bottom: 1px solid rgba(56, 189, 248, 0.25); }
-        h1 { font-size: 1.9rem; line-height: 1.24; margin-bottom: 10px; }
-        .subtitle { color: #f1f5f9; font-size: 1.04rem; max-width: 1020px; margin: 0 auto 18px; }
-        .warranty-notice { max-width: 1020px; margin: 0 auto; padding: 12px 22px; background: linear-gradient(135deg, rgba(16, 42, 82, 0.72), rgba(45, 36, 18, 0.68)); backdrop-filter: blur(6px); border: 1px solid #f59e0b; border-radius: 14px; color: #fef3c7; font-size: 0.94rem; text-align: left; line-height: 1.48; display: flex; align-items: center; gap: 18px; }
-		.warranty-content strong { color: #fbbf24; text-transform: uppercase; }
-        @media (max-width: 540px) { .warranty-notice { flex-direction: column; text-align: center; } }
+    /* Прозрачная верхняя полоса на всю ширину экрана */
+    .topbar {
+      width: 100%;
+      background: rgba(5, 18, 38, 0.68);
+      border-bottom: 1.5px solid rgba(56, 189, 248, 0.4);
+      display: flex;
+      align-items: stretch;
+      min-height: 118px;
+    }
+    .topbar-left-zone {
+      padding: 12px 36px;
+      display: flex;
+      align-items: center;
+      flex-shrink: 0;
+    }
+    .brand-left { display: flex; align-items: center; gap: 16px; text-decoration: none; }
+    .logo-top {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: #7dd3fc;
+      letter-spacing: 2.2px;
+      text-transform: uppercase;
+      line-height: 1;
+      margin-bottom: 3px;
+    }
+    .logo-title {
+      font-size: 1.62rem;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      color: #fff;
+      text-transform: uppercase;
+      line-height: 1.05;
+    }
+    .logo-title span { color: var(--accent); }
+    .logo-sub {
+      font-size: 0.78rem;
+      color: #bae6fd;
+      letter-spacing: 0.7px;
+      text-transform: uppercase;
+      margin-top: 2px;
+    }
 
-        section { padding: 28px 0; border-bottom: 1px solid rgba(56, 189, 248, 0.25); }
-        h2 { font-size: 1.5rem; margin-bottom: 18px; color: #fff; text-align: center; letter-spacing: 0.5px; }
-        .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(420px, 1fr)); gap: 24px; }
-        /* Прозрачные карточки без мутного размытия */
-        .card { background: var(--card); backdrop-filter: blur(6px); padding: 18px 24px; border-radius: 14px; border: 1px solid rgba(56, 189, 248, 0.35); box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22); }
-        .card h3 { color: #38bdf8; margin-bottom: 10px; font-size: 1.15rem; }
-                ul { list-style: none; padding-left: 0; color: #f1f5f9; }
-        li { position: relative; padding-left: 22px; margin-bottom: 8px; }
-        li::before {
-            content: "❯";
-            position: absolute;
-            left: 2px;
-            top: 0;
-            color: #38bdf8;
-            font-weight: 800;
-            font-size: 0.95rem;
-            text-shadow: 0 0 8px rgba(56, 189, 248, 0.7);
-        }
+    .topbar-panel {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      background: linear-gradient(135deg, rgba(24, 72, 138, 0.62) 0%, rgba(32, 92, 173, 0.68) 100%);
+      border-left: 1.5px solid rgba(56, 189, 248, 0.45);
+      padding: 12px 40px;
+    }
+    .panel-delivery-text {
+      flex: 1;
+      text-align: center;
+      font-size: 1.32rem;
+      font-weight: 800;
+      color: #ffffff;
+      line-height: 1.28;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+    }
+    .panel-delivery-text span {
+      display: block;
+      font-size: 0.94rem;
+      font-weight: 600;
+      color: #e0f2fe;
+      margin-top: 4px;
+    }
 
-        @media (max-width: 480px) { .grid-2 { grid-template-columns: 1fr; } }
+    .panel-contacts-col {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 6px;
+      padding-left: 28px;
+      border-left: 1px solid rgba(224, 242, 254, 0.28);
+      flex-shrink: 0;
+    }
+    .topbar-phone {
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 1.24rem;
+      font-weight: 800;
+      letter-spacing: 0.3px;
+      line-height: 1.1;
+      white-space: nowrap;
+    }
+    .topbar-phone:hover { color: #7dd3fc; }
+    .social-row { display: flex; align-items: center; gap: 10px; }
+    .social-circle {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      transition: transform 0.15s, box-shadow 0.2s;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+    }
+    .social-circle:hover { transform: translateY(-2px); box-shadow: 0 0 12px rgba(255, 255, 255, 0.65); }
+    .sc-max { background: linear-gradient(135deg, #5c6cff 0%, #3b82f6 100%); color: #fff; }
+    .sc-tg { background: #2AABEE; color: #fff; }
+    .topbar-mail {
+      color: #bae6fd;
+      text-decoration: none;
+      font-size: 0.86rem;
+      font-weight: 600;
+      letter-spacing: 0.2px;
+      line-height: 1.1;
+    }
+    .topbar-mail:hover { color: #ffffff; text-decoration: underline; }
 
-        .delivery-clean { display: grid; grid-template-columns: repeat(auto-fit, minmax(420px, 1fr)); gap: 48px; padding: 4px 10px; }
-        .delivery-col h3 { font-size: 1.06rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.8px; color: #38bdf8; margin-bottom: 8px; }
-        .delivery-col p { color: #f8fafc; font-size: 0.98rem; line-height: 1.55; margin-bottom: 8px; }
-        @media (max-width: 480px) { .delivery-clean { grid-template-columns: 1fr; gap: 20px; } }
+    @media (max-width: 920px) {
+      .topbar { flex-direction: column; }
+      .topbar-left-zone { justify-content: center; padding: 14px 20px; }
+      .topbar-panel {
+        flex-direction: column;
+        text-align: center;
+        border-left: none;
+        border-top: 1px solid rgba(56, 189, 248, 0.35);
+        padding: 16px 20px;
+      }
+      .panel-contacts-col {
+        align-items: center;
+        padding-left: 0;
+        border-left: none;
+        border-top: 1px solid rgba(224, 242, 254, 0.2);
+        padding-top: 10px;
+        width: 100%;
+      }
+    }
 
-        .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 22px; }
-        .article-banner { height: 96px; border-radius: 10px; background: rgba(10, 34, 70, 0.45); border: 1px solid rgba(56, 189, 248, 0.4); display: flex; align-items: center; justify-content: center; gap: 12px; text-align: left; padding: 12px 16px; margin-bottom: 12px; color: #38bdf8; font-weight: 800; font-size: 0.95rem; letter-spacing: 0.4px; }
-        .article-banner span { font-size: 1.8rem; flex-shrink: 0; }
-        .article-card p { color: #e2e8f0; font-size: 0.94rem; }
-        @media (max-width: 400px) { .grid-3 { grid-template-columns: 1fr; } }
+    .hero { text-align: center; padding: 26px 10px 30px; border-bottom: 1px solid rgba(56, 189, 248, 0.25); }
+    h1 { font-size: 1.9rem; line-height: 1.24; margin-bottom: 10px; }
+    .subtitle { color: #f1f5f9; font-size: 1.04rem; max-width: 1020px; margin: 0 auto 18px; }
+    .warranty-notice {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 12px 22px;
+      background: linear-gradient(135deg, rgba(16, 42, 82, 0.72), rgba(45, 36, 18, 0.68));
+      backdrop-filter: blur(6px);
+      border: 1px solid #f59e0b;
+      border-radius: 14px;
+      color: #fef3c7;
+      font-size: 0.94rem;
+      text-align: left;
+      line-height: 1.48;
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+    .warranty-content strong { color: #fbbf24; text-transform: uppercase; }
+    @media (max-width: 540px) { .warranty-notice { flex-direction: column; text-align: center; } }
 
-        /* Прозрачный подвал */
-        footer { background: rgba(5, 18, 38, 0.72); padding: 40px 0 32px; color: var(--muted); font-size: 0.98rem; border-top: 1.5px solid rgba(56, 189, 248, 0.35); }
-        .footer-top { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 28px; padding-bottom: 26px; border-bottom: 1px solid rgba(56, 189, 248, 0.25); }
-        .footer-left { display: flex; flex-direction: column; gap: 16px; }
-        .footer-brand { display: flex; align-items: center; gap: 14px; }
-        .partner-link { display: inline-flex; align-items: center; gap: 12px; color: #f8fafc; text-decoration: none; font-size: 1rem; font-weight: 700; padding: 10px 18px; border-radius: 12px; background: rgba(14, 165, 233, 0.18); border: 1px solid rgba(56, 189, 248, 0.4); }
-        .partner-link:hover { border-color: #38bdf8; background: rgba(14, 165, 233, 0.28); color: #fff; }
-        .footer-right { text-align: right; display: flex; flex-direction: column; align-items: flex-end; gap: 10px; }
-        .footer-phone { color: #fff; text-decoration: none; font-size: 1.48rem; font-weight: 800; letter-spacing: 0.3px; }
-        .footer-phone:hover { color: #38bdf8; }
-        .footer-mail { color: #38bdf8; text-decoration: none; font-size: 1.12rem; font-weight: 600; }
-        .footer-mail:hover { text-decoration: underline; }
-        .footer-legal { margin-top: 20px; font-size: 0.84rem; line-height: 1.55; color: #cbd5e1; }
-        @media (max-width: 720px) { .footer-right { align-items: flex-start; text-align: left; } }
-    </style>
+    section { padding: 28px 0; border-bottom: 1px solid rgba(56, 189, 248, 0.25); }
+    h2 { font-size: 1.5rem; margin-bottom: 18px; color: #fff; text-align: center; letter-spacing: 0.5px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(420px, 1fr)); gap: 24px; }
+
+    .card {
+      background: var(--card);
+      backdrop-filter: blur(6px);
+      padding: 18px 24px;
+      border-radius: 14px;
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
+    }
+    .card h3 { color: #38bdf8; margin-bottom: 10px; font-size: 1.15rem; }
+    ul { list-style: none; padding-left: 0; color: #f1f5f9; }
+    li { position: relative; padding-left: 22px; margin-bottom: 8px; }
+    li::before {
+      content: "❯";
+      position: absolute;
+      left: 2px;
+      top: 0;
+      color: #38bdf8;
+      font-weight: 800;
+      font-size: 0.95rem;
+      text-shadow: 0 0 8px rgba(56, 189, 248, 0.7);
+    }
+    @media (max-width: 480px) { .grid-2 { grid-template-columns: 1fr; } }
+
+    .delivery-clean { display: grid; grid-template-columns: repeat(auto-fit, minmax(420px, 1fr)); gap: 48px; padding: 4px 10px; }
+    .delivery-col h3 { font-size: 1.06rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.8px; color: #38bdf8; margin-bottom: 8px; }
+    .delivery-col p { color: #f8fafc; font-size: 0.98rem; line-height: 1.55; margin-bottom: 8px; }
+    @media (max-width: 480px) { .delivery-clean { grid-template-columns: 1fr; gap: 20px; } }
+
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 22px; }
+    .article-banner {
+      height: 96px;
+      border-radius: 10px;
+      background: rgba(10, 34, 70, 0.45);
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      text-align: left;
+      padding: 12px 16px;
+      margin-bottom: 12px;
+      color: #38bdf8;
+      font-weight: 800;
+      font-size: 0.95rem;
+      letter-spacing: 0.4px;
+    }
+    .article-banner span { font-size: 1.8rem; flex-shrink: 0; }
+    .article-card p { color: #e2e8f0; font-size: 0.94rem; }
+    @media (max-width: 400px) { .grid-3 { grid-template-columns: 1fr; } }
+
+    footer {
+      background: rgba(5, 18, 38, 0.72);
+      padding: 40px 0 32px;
+      color: var(--muted);
+      font-size: 0.98rem;
+      border-top: 1.5px solid rgba(56, 189, 248, 0.35);
+    }
+    .footer-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 28px;
+      padding-bottom: 26px;
+      border-bottom: 1px solid rgba(56, 189, 248, 0.25);
+    }
+    .footer-left { display: flex; flex-direction: column; gap: 16px; }
+    .footer-brand { display: flex; align-items: center; gap: 14px; }
+    .partner-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      color: #f8fafc;
+      text-decoration: none;
+      font-size: 1rem;
+      font-weight: 700;
+      padding: 10px 18px;
+      border-radius: 12px;
+      background: rgba(14, 165, 233, 0.18);
+      border: 1px solid rgba(56, 189, 248, 0.4);
+    }
+    .partner-link:hover { border-color: #38bdf8; background: rgba(14, 165, 233, 0.28); color: #fff; }
+    .footer-right { text-align: right; display: flex; flex-direction: column; align-items: flex-end; gap: 10px; }
+    .footer-phone { color: #fff; text-decoration: none; font-size: 1.48rem; font-weight: 800; letter-spacing: 0.3px; }
+    .footer-phone:hover { color: #38bdf8; }
+    .footer-mail { color: #38bdf8; text-decoration: none; font-size: 1.12rem; font-weight: 600; }
+    .footer-mail:hover { text-decoration: underline; }
+    .footer-legal { margin-top: 20px; font-size: 0.84rem; line-height: 1.55; color: #cbd5e1; }
+    @media (max-width: 720px) { .footer-right { align-items: flex-start; text-align: left; } }
+  </style>
 </head>
 <body>
 
-<header class="topbar">
+  <header class="topbar">
     <div class="topbar-left-zone">
-        <a href="#" class="brand-left">
-  <img src="/logo-dealer.svg" alt="Мастерская ЯкорьСервис" width="94" height="94" style="display: block; flex-shrink: 0;">
-  <div>
-    <div class="logo-top">Мастерская</div>
-    <div class="logo-title">Якорь<span>Сервис</span></div>
-    <div class="logo-sub">Ремонт GPS электроякорей</div>
-  </div>
-</a>
-
+      <a href="#" class="brand-left">
+        <img src="/logo-dealer.svg" alt="Мастерская ЯкорьСервис" width="94" height="94" style="display: block; flex-shrink: 0;">
+        <div>
+          <div class="logo-top">Мастерская</div>
+          <div class="logo-title">Якорь<span>Сервис</span></div>
+          <div class="logo-sub">Ремонт GPS электроякорей</div>
+        </div>
+      </a>
     </div>
 
     <div class="topbar-panel">
-        <div class="panel-delivery-text">
-            Принимаем в ремонт со всей России через ТК
-            <span>ТК КИТ • OZON • Яндекс Доставка • СДЭК</span>
-        </div>
-        <div class="panel-contacts-col">
-            <a href="tel:+79167961746" class="topbar-phone">+7 (916) 796-17-46</a>
-            <div class="social-row">
-                <!-- ПРОВЕРЬТЕ WHATSAPP (/79167961746) -->
-                <a href="https://wa.me/79167961746" target="_blank" rel="noopener" class="social-circle sc-wa" title="Написать в WhatsApp">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/></svg>
-                </a>
-                <!-- ПРОВЕРЬТЕ TELEGRAM (/yakorservice) -->
-                <a href="https://t.me/yakorservice" target="_blank" rel="noopener" class="social-circle sc-tg" title="Канал и связь в Telegram">
-                    <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><path d="M20.665 3.717l-17.73 6.837c-1.21.486-1.203 1.161-.222 1.462l4.552 1.42 10.532-6.645c.498-.303.953-.14.579.192l-8.533 7.701h-.002l.002.001-.314 4.692c.46 0 .663-.211.921-.46l2.211-2.15 4.599 3.397c.848.467 1.457.227 1.668-.785l3.019-14.228c.309-1.239-.473-1.8-1.282-1.434z"/></svg>
-                </a>
-            </div>
-        </div>
-    </div>
-</header>
+      <div class="panel-delivery-text">
+        Принимаем в ремонт со всей России через ТК
+        <span>ТК КИТ • OZON • Яндекс Доставка • СДЭК</span>
+      </div>
 
-<div class="container">
-    <div class="hero">
-        <h1>Сервис по гарантийному ремонту GPS электроякорей Mako Shark в России</h1>
-        <p class="subtitle">Также выполняем профессиональный ремонт и обслуживание моделей <strong>Haibo, Hidea, Sea-Pro, Haswing</strong>. <strong>Компьютерная диагностика работы электромотора на профессиональном оборудовании</strong>, индивидуальное <strong>изменение алгоритма работы мотора под ваши задачи</strong>, прошивка и восстановление герметичности.</p>
-        <div class="warranty-notice">
-            <img src="/makoshark.png" alt="Mako Shark" width="80" height="80" style="flex-shrink: 0; display: block; filter: drop-shadow(0 0 12px rgba(14, 165, 233, 0.45));">
-            <div class="warranty-content">
-                <strong>⚠️ Внимание! Гарантийный ремонт (только Mako Shark):</strong><br>
-                Перед обращением по гарантии, пожалуйста, сначала свяжитесь с вашим продавцом или дилером. Приём моторов Mako Shark по гарантии осуществляется только после согласования с продавцом или дилером. Моторы других брендов принимаются в ремонт на общих основаниях.
-            </div>
+      <div class="panel-contacts-col">
+        <a href="tel:+79167961746" class="topbar-phone">+7 (916) 796-17-46</a>
+        <div class="social-row">
+          <!-- ЗАМЕНИТЕ НА ВАШУ ПЕРСОНАЛЬНУЮ ССЫЛКУ ПРОФИЛЯ MAX (https://max.ru/u/...) -->
+          <a href="https://web.max.ru/" target="_blank" rel="noopener" class="social-circle sc-max" title="Написать в мессенджер MAX">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 2C6.48 2 2 6.03 2 11c0 2.75 1.38 5.21 3.55 6.87-.16 1.24-.67 2.48-1.35 3.38-.18.24-.01.58.29.55 1.83-.18 3.63-.86 4.92-1.71.83.2 1.7.31 2.59.31 5.52 0 10-4.03 10-9S17.52 2 12 2zm4.6 12.2h-1.85v-3.7l-1.95 2.75h-.6l-1.95-2.75v3.7H8.4V7.8h1.8l2.3 3.25 2.3-3.25h1.8v6.4z"/>
+            </svg>
+          </a>
+          <a href="https://t.me/yakorservice" target="_blank" rel="noopener" class="social-circle sc-tg" title="Канал и связь в Telegram">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M20.665 3.717l-17.73 6.837c-1.21.486-1.203 1.161-.222 1.462l4.552 1.42 10.532-6.645c.498-.303.953-.14.579.192l-8.533 7.701h-.002l.002.001-.314 4.692c.46 0 .663-.211.921-.46l2.211-2.15 4.599 3.397c.848.467 1.457.227 1.668-.785l3.019-14.228c.309-1.239-.473-1.8-1.282-1.434z"/>
+            </svg>
+          </a>
         </div>
+        <a href="mailto:servicemakoshark@gmail.com" class="topbar-mail">servicemakoshark@gmail.com</a>
+      </div>
+    </div>
+  </header>
+
+  <div class="container">
+    <div class="hero">
+      <h1>Гарантийный и постгарантийный ремонт GPS электроякорей в России</h1>
+      <p class="subtitle">Выполняем ремонт и обслуживание моделей <strong>Mako Shark, Haibo, Hidea, Sea-Pro, Haswing</strong>. <strong>Компьютерная диагностика работы электромотора на профессиональном оборудовании</strong>, индивидуальное <strong>изменение алгоритма работы мотора под ваши задачи</strong>, прошивка и восстановление герметичности.</p>
+
+      <div class="warranty-notice">
+        <img src="/makoshark.png" alt="Mako Shark" width="80" height="80" style="flex-shrink: 0; display: block; filter: drop-shadow(0 0 12px rgba(14, 165, 233, 0.45));">
+        <div class="warranty-content">
+          <strong>⚠️ Внимание! Гарантийный ремонт (только Mako Shark):</strong><br>
+          Перед обращением по гарантии, пожалуйста, сначала свяжитесь с вашим продавцом или дилером. Приём моторов Mako Shark по гарантии осуществляется только после согласования с продавцом или дилером. Моторы других брендов принимаются в ремонт на общих основаниях.
+        </div>
+      </div>
     </div>
 
     <section>
-        <h2>Какие неисправности мы устраняем</h2>
-        <div class="grid-2">
-            <div class="card">
-                <h3>Ошибки компаса и управления</h3>
-                <ul>
-                    <li><strong>Ошибка «Высокое магнитное поле»</strong> (High Magnetic Field) на Mako Shark, Sea-Pro, Haswing, Cayman.</li>
-                    <li><strong>Рысканье в штиль</strong>, потеря точки постановки на якорь, некорректная работа GPS-модуля.</li>
-                    <li><strong>Ремонт внешних компасов</strong>, калибровка магнитометров, замена фильтров и шлейфов.</li>
-                    <li><strong>Не привязывается пульт</strong> дистанционного управления, потеря связи с головой мотора, ремонт пультов и ножных педалей.</li>
-                </ul>
-            </div>
-            <div class="card">
-                <h3>Питание, индикация и силовая часть</h3>
-                <ul>
-                    <li><strong>Не включается или не выключается</strong> электроякорь с кнопки и пульта.</li>
-                    <li><strong>Постоянный звуковой сигнал (писк) и горят индикаторы</strong> на панели при подаче питания или в работе.</li>
-                    <li><strong>Ошибка двигателя</strong>, клин или рывки при вращении рулевого редуктора.</li>
-                    <li>Ремонт основных плат после попадания воды и скачков напряжения, замена силовых ключей (MOSFET), драйверов, сальников дейдвуда и прочее.</li>
-                </ul>
-            </div>
+      <h2>Какие неисправности устраняем</h2>
+      <div class="grid-2">
+        <div class="card">
+          <h3>Ошибки компаса и управления</h3>
+          <ul>
+            <li><strong>Ошибка «Высокое магнитное поле»</strong> (High Magnetic Field) на Mako Shark, Sea-Pro, Haswing, Cayman.</li>
+            <li><strong>Рысканье в штиль</strong>, потеря точки постановки на якорь, некорректная работа GPS-модуля.</li>
+            <li><strong>Ремонт внешних компасов</strong>, калибровка магнитометров, замена фильтров и шлейфов.</li>
+            <li><strong>Не привязывается пульт</strong> дистанционного управления, потеря связи с головой мотора, ремонт пультов и ножных педалей.</li>
+          </ul>
         </div>
+
+        <div class="card">
+          <h3>Питание, индикация и силовая часть</h3>
+          <ul>
+            <li><strong>Не включается или не выключается</strong> электроякорь с кнопки и пульта.</li>
+            <li><strong>Постоянный звуковой сигнал (писк) и горят индикаторы</strong> на панели при подаче питания или в работе.</li>
+            <li><strong>Ошибка двигателя</strong>, клин или рывки при вращении рулевого редуктора.</li>
+            <li>Ремонт основных плат после попадания воды и скачков напряжения, замена силовых ключей (MOSFET), драйверов, сальников дейдвуда и прочее.</li>
+          </ul>
+        </div>
+      </div>
     </section>
 
     <section>
-        <h2>ДОСТАВКА И ПРИЁМ В РЕМОНТ</h2>
-        <div class="delivery-clean">
-            <div class="delivery-col">
-                <h3>Самовывоз и личная передача</h3>
-                <p>Личная сдача и выдача оборудования после ремонта осуществляется по адресу: <strong>Московская область, Ленинский г.о., пос. Володарского</strong>.</p>
-                <p>Для согласования даты, времени и точного места передачи просим предварительно связаться с нами по телефону или в мессенджерах.</p>
-            </div>
-
-            <div class="delivery-col">
-                <h3>Доставка по РФ</h3>
-                <p>Мы принимаем моторы и отдельные блоки (головы, педали, внешние компасы) со всей России через транспортные компании: <strong>ТК КИТ, OZON, Яндекс Доставка, СДЭК</strong>.</p>
-                <p>Перед отправкой напишите нам — поможем выбрать удобный способ пересылки и вышлем точные данные получателя и адрес терминала/ПВЗ.</p>
-            </div>
+      <h2>ДОСТАВКА И ПРИЁМ В РЕМОНТ</h2>
+      <div class="delivery-clean">
+        <div class="delivery-col">
+          <h3>Самовывоз и личная передача</h3>
+          <p>Личная сдача и выдача оборудования после ремонта осуществляется по адресу: <strong>Московская область, Ленинский г.о., пос. Володарского</strong>.</p>
+          <p>Для согласования даты, времени и точного места передачи просим предварительно связаться по телефону или в мессенджерах.</p>
         </div>
+        <div class="delivery-col">
+          <h3>Доставка по РФ</h3>
+          <p>Принимаем моторы и отдельные блоки (головы, педали, внешние компасы) со всей России через транспортные компании: <strong>ТК КИТ, OZON, Яндекс Доставка, СДЭК</strong>.</p>
+          <p>Перед отправкой напишите в мессенджер или на почту — поможем выбрать удобный способ пересылки и вышлем точные данные получателя и адрес терминала/ПВЗ.</p>
+        </div>
+      </div>
     </section>
 
     <section style="border-bottom: none;">
-        <h2>База знаний и примеры ремонтов</h2>
-        <div class="grid-3">
-            <article class="card article-card">
-                <div class="article-banner"><span>🧭</span><div>РЕМОНТ ВНЕШНИХ КОМПАСОВ</div></div>
-                <h3>Ошибка «Высокое магнитное поле»: причины и решение</h3>
-                <p>Разбираем, почему GPS-якорь теряет курс, как влияют помехи по шине датчика и как проводится аппаратный ремонт и калибровка магнитометра.</p>
-            </article>
-            <article class="card article-card">
-                <div class="article-banner"><span>〰️</span><div>УСТРАНЕНИЕ РЫСКАНЬЯ В ШТИЛЬ</div></div>
-                <h3>Почему электроякорь рыскает в штиль на точке</h3>
-                <p>Причины постоянных подруливаний при отсутствии ветра: люфты рулевого узла, настройка скорости поворота головы и работа алгоритма удержания.</p>
-            </article>
-            <article class="card article-card">
-                <div class="article-banner"><span>⚡</span><div>РЕМОНТ ПЛАТ И ДВИГАТЕЛЕЙ</div></div>
-                <h3>Ошибка двигателя и ремонт плат Mako Shark / Haibo / Sea-Pro</h3>
-                <p>Диагностика силовых каскадов управления мотором, замена пробитых ключей и защита электроники от конденсата.</p>
-            </article>
-        </div>
+      <h2>База знаний и примеры ремонтов</h2>
+      <div class="grid-3">
+        <article class="card article-card">
+          <div class="article-banner"><span>🧭</span><div>РЕМОНТ ВНЕШНИХ КОМПАСОВ</div></div>
+          <h3>Ошибка «Высокое магнитное поле»: причины и решение</h3>
+          <p>Разбираем, почему GPS-якорь теряет курс, как влияют помехи по шине датчика и как проводится аппаратный ремонт и калибровка магнитометра.</p>
+        </article>
+
+        <article class="card article-card">
+          <div class="article-banner"><span>〰️</span><div>УСТРАНЕНИЕ РЫСКАНЬЯ В ШТИЛЬ</div></div>
+          <h3>Почему электроякорь рыскает в штиль на точке</h3>
+          <p>Причины постоянных подруливаний при отсутствии ветра: люфты рулевого узла, настройка скорости поворота головы и работа алгоритма удержания.</p>
+        </article>
+
+        <article class="card article-card">
+          <div class="article-banner"><span>⚡</span><div>РЕМОНТ ПЛАТ И ДВИГАТЕЛЕЙ</div></div>
+          <h3>Ошибка двигателя и ремонт плат Mako Shark / Haibo / Sea-Pro</h3>
+          <p>Диагностика силовых каскадов управления мотором, замена пробитых ключей и защита электроники от конденсата.</p>
+        </article>
+      </div>
     </section>
-</div>
+  </div>
 
-<footer>
+  <footer>
     <div class="container">
-        <div class="footer-top">
-            <div class="footer-left">
-                <div class="footer-brand">
-                    <img src="/logo-dealer.svg" alt="ЯкорьСервис" width="64" height="64" style="display: block;">
-                    <div>
-                        <div class="logo-title" style="font-size: 1.45rem;">Якорь<span>Сервис</span></div>
-                        <div class="logo-sub" style="font-size: 0.82rem;">Сервис ремонта GPS электроякорей</div>
-                    </div>
-                </div>
-                <!-- ПРОВЕРЬТЕ MAKOSHARK.RU -->
-                <a href="https://makoshark.ru" target="_blank" rel="noopener" class="partner-link">
-                    <img src="/makoshark.png" alt="Mako Shark" width="34" height="34" style="display: block;">
-                    <span>Официальный представитель Mako Shark в России — makoshark.ru</span>
-                </a>
+      <div class="footer-top">
+        <div class="footer-left">
+          <div class="footer-brand">
+            <img src="/logo-dealer.svg" alt="Мастерская ЯкорьСервис" width="68" height="68" style="display: block;">
+            <div>
+              <div class="logo-top">Мастерская</div>
+              <div class="logo-title" style="font-size: 1.45rem;">Якорь<span>Сервис</span></div>
+              <div class="logo-sub" style="font-size: 0.82rem;">Ремонт GPS электроякорей</div>
             </div>
-            <div class="footer-right">
-                <a href="tel:+79167961746" class="footer-phone">+7 (916) 796-17-46</a>
-                <a href="mailto:servicemakoshark@gmail.com" class="footer-mail">servicemakoshark@gmail.com</a>
-            </div>
-        </div>
-                <div class="footer-legal">
-            <p>© 2026 Сервисный центр GPS электроякорей «ЯкорьСервис». Все права защищены.</p>
-            <p style="margin-top: 6px;">Обращаем ваше внимание на то, что данный интернет-сайт носит исключительно информационный характер и ни при каких условиях не является публичной офертой (ст. 437 ГК РФ). Направляя обращение по указанным телефонам, электронной почте или в мессенджеры, вы соглашаетесь на обработку персональных данных в соответствии с <a href="policy.html" style="color: #7dd3fc; text-decoration: underline;">Политикой конфиденциальности</a>.</p>
-            <p style="margin-top: 6px;">Упоминания торговых марок Mako Shark, Haibo, Hidea, Sea-Pro, Haswing используются исключительно для указания совместимости и перечня обслуживаемой техники.</p>
+          </div>
+
+          <a href="https://makoshark.ru" target="_blank" rel="noopener" class="partner-link">
+            <img src="/makoshark.png" alt="Mako Shark" width="34" height="34" style="display: block;">
+            <span>Официальный представитель Mako Shark в России — makoshark.ru</span>
+          </a>
         </div>
 
+        <div class="footer-right">
+          <a href="tel:+79167961746" class="footer-phone">+7 (916) 796-17-46</a>
+          <a href="mailto:servicemakoshark@gmail.com" class="footer-mail">servicemakoshark@gmail.com</a>
+        </div>
+      </div>
+
+      <div class="footer-legal">
+        <p>© 2026 Мастерская по ремонту GPS электроякорей «ЯкорьСервис». Исполнитель и оператор персональных данных: Головня Вячеслав Геннадьевич (плательщик НПД / самозанятый, ИНН 320401742850). Все права защищены.</p>
+        <p style="margin-top: 6px;">Обращаем ваше внимание на то, что данный интернет-сайт носит исключительно информационный характер и ни при каких условиях не является публичной офертой (ст. 437 ГК РФ). Направляя обращение по указанным телефонам, электронной почте или в мессенджеры, вы соглашаетесь на обработку персональных данных в соответствии с <a href="policy.html" style="color: #7dd3fc; text-decoration: underline;">Политикой конфиденциальности</a>.</p>
+        <p style="margin-top: 6px;">Упоминания торговых марок Mako Shark, Haibo, Hidea, Sea-Pro, Haswing используются исключительно для указания совместимости и перечня обслуживаемой техники.</p>
+      </div>
     </div>
-</footer>
+  </footer>
 
 </body>
 </html>
