@@ -3,63 +3,37 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Политика конфиденциальности — ЯкорьСервис</title>
-  <meta name="robots" content="noindex, follow">
-  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="icon" type="image/svg+xml" href="/logo-dealer.svg">
+  <title>Политика конфиденциальности — Мастерская ЯкорьСервис</title>
   <style>
     :root {
-      --bg-top: #08233e;
-      --bg-mid: #0c3559;
-      --bg-bottom: #06182c;
-      --card-bg: rgba(11, 43, 74, 0.72);
-      --card-border: rgba(86, 178, 255, 0.22);
+      --card: rgba(14, 42, 82, 0.72);
+      --text: #f8fafc;
+      --muted: #cbd5e1;
       --accent: #38bdf8;
-      --accent-hover: #7dd3fc;
-      --text-main: #f1f5f9;
-      --text-muted: #cbd5e1;
-      --text-dim: #94a3b8;
     }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
+    * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
-      background: linear-gradient(180deg, var(--bg-top) 0%, var(--bg-mid) 45%, var(--bg-bottom) 100%);
-      color: var(--text-main);
-      line-height: 1.65;
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      color: var(--text);
+      line-height: 1.62;
+      background-color: #0b264d;
+      background-image:
+        url("/waves-bg.svg"),
+        radial-gradient(ellipse at 50% 0%, rgba(56, 189, 248, 0.42) 0%, transparent 70%),
+        linear-gradient(180deg, #0f3263 0%, #091e3d 100%);
+      background-repeat: repeat-y, no-repeat, no-repeat;
+      background-size: 100% 420px, cover, cover;
+      background-attachment: fixed;
     }
-
-    a {
-      color: var(--accent);
-      text-decoration: none;
-      transition: color 0.2s ease;
+    .topbar {
+      width: 100%;
+      background: rgba(5, 18, 38, 0.78);
+      border-bottom: 1.5px solid rgba(56, 189, 248, 0.4);
+      padding: 14px 28px;
     }
-
-    a:hover {
-      color: var(--accent-hover);
-      text-decoration: underline;
-    }
-
-    /* Шапка */
-    header {
-      background: rgba(5, 22, 40, 0.85);
-      border-bottom: 1px solid var(--card-border);
-      padding: 16px 24px;
-      position: sticky;
-      top: 0;
-      z-index: 10;
-      backdrop-filter: blur(8px);
-    }
-
-    .header-inner {
-      max-width: 960px;
+    .topbar-inner {
+      max-width: 1020px;
       margin: 0 auto;
       display: flex;
       align-items: center;
@@ -67,202 +41,122 @@
       gap: 16px;
       flex-wrap: wrap;
     }
-
-    .brand {
-      display: flex;
-      flex-direction: column;
-      text-decoration: none !important;
-    }
-
-    .brand-title {
-      font-size: 1.2rem;
-      font-weight: 800;
-      letter-spacing: 0.03em;
-      color: #ffffff;
-    }
-
-    .brand-title span {
-      color: var(--accent);
-    }
-
-    .brand-sub {
-      font-size: 0.72rem;
-      color: var(--text-dim);
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-    }
-
-    .back-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 8px 16px;
-      background: rgba(56, 189, 248, 0.14);
-      border: 1px solid rgba(56, 189, 248, 0.4);
-      border-radius: 8px;
-      color: #ffffff;
-      font-size: 0.9rem;
-      font-weight: 500;
-      text-decoration: none !important;
-      transition: background 0.2s ease, border-color 0.2s ease;
-    }
-
-    .back-btn:hover {
-      background: rgba(56, 189, 248, 0.25);
-      border-color: var(--accent);
-    }
-
-    /* Основной контейнер */
-    main {
-      max-width: 960px;
-      width: 100%;
-      margin: 36px auto;
-      padding: 0 20px;
-      flex: 1;
-    }
-
-    .policy-card {
-      background: var(--card-bg);
-      border: 1px solid var(--card-border);
-      border-radius: 14px;
-      padding: 36px 40px;
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.28);
-    }
-
-    h1 {
-      font-size: 1.75rem;
+    .brand-left { display: flex; align-items: center; gap: 14px; text-decoration: none; }
+    .logo-top {
+      font-size: 0.68rem;
       font-weight: 700;
-      color: #ffffff;
-      margin-bottom: 10px;
-      line-height: 1.3;
+      color: #7dd3fc;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      line-height: 1;
+      margin-bottom: 2px;
     }
-
-    .doc-meta {
-      font-size: 0.88rem;
-      color: var(--text-dim);
-      margin-bottom: 28px;
-      padding-bottom: 18px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    .logo-title {
+      font-size: 1.4rem;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      color: #fff;
+      text-transform: uppercase;
+      line-height: 1.05;
     }
-
-    h2 {
-      font-size: 1.18rem;
-      font-weight: 600;
-      color: var(--accent);
-      margin-top: 28px;
-      margin-bottom: 12px;
+    .logo-title span { color: var(--accent); }
+    .logo-sub {
+      font-size: 0.72rem;
+      color: #bae6fd;
+      letter-spacing: 0.7px;
+      text-transform: uppercase;
+      margin-top: 2px;
     }
-
-    p {
-      color: var(--text-muted);
-      margin-bottom: 12px;
-      font-size: 0.96rem;
+    .back-btn {
+      color: #fff;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.94rem;
+      padding: 8px 16px;
+      border-radius: 10px;
+      background: rgba(56, 189, 248, 0.18);
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      transition: background 0.2s;
     }
+    .back-btn:hover { background: rgba(56, 189, 248, 0.3); }
 
-    ul {
-      margin: 10px 0 16px 22px;
-      color: var(--text-muted);
-      font-size: 0.96rem;
+    .container { max-width: 1020px; margin: 32px auto 48px; padding: 0 20px; }
+    .policy-card {
+      background: var(--card);
+      backdrop-filter: blur(6px);
+      padding: 32px 36px;
+      border-radius: 16px;
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.28);
     }
-
-    li {
-      margin-bottom: 8px;
+    h1 { font-size: 1.75rem; line-height: 1.25; margin-bottom: 8px; color: #fff; }
+    .meta-date { color: #93c5fd; font-size: 0.92rem; margin-bottom: 24px; padding-bottom: 16px; border-bottom: 1px solid rgba(56, 189, 248, 0.25); }
+    h2 { font-size: 1.22rem; color: #38bdf8; margin: 24px 0 10px; }
+    p { margin-bottom: 12px; color: #f1f5f9; font-size: 0.98rem; }
+    ul { list-style: none; padding-left: 0; margin-bottom: 14px; }
+    li { position: relative; padding-left: 20px; margin-bottom: 6px; color: #f1f5f9; font-size: 0.96rem; }
+    li::before { content: "•"; position: absolute; left: 4px; color: #38bdf8; font-weight: 800; }
+    .contacts-box {
+      background: rgba(8, 26, 54, 0.65);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      border-radius: 12px;
+      padding: 16px 20px;
+      margin: 14px 0;
     }
+    .contacts-box p { margin-bottom: 6px; }
+    .contacts-box p:last-child { margin-bottom: 0; }
+    .contacts-box a { color: #7dd3fc; text-decoration: none; }
+    .contacts-box a:hover { text-decoration: underline; }
 
-    li::marker {
-      color: var(--accent);
-    }
-
-    .highlight-box {
-      background: rgba(5, 22, 40, 0.6);
-      border-left: 3px solid var(--accent);
-      padding: 14px 18px;
-      border-radius: 0 8px 8px 0;
-      margin: 16px 0;
-    }
-
-    .highlight-box p {
-      margin-bottom: 6px;
-    }
-
-    .highlight-box p:last-child {
-      margin-bottom: 0;
-    }
-
-    strong {
-      color: #ffffff;
-      font-weight: 600;
-    }
-
-    /* Подвал */
     footer {
-      background: #041221;
-      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      background: rgba(5, 18, 38, 0.78);
       padding: 24px 20px;
-      margin-top: 40px;
+      border-top: 1.5px solid rgba(56, 189, 248, 0.35);
+      color: var(--muted);
+      font-size: 0.88rem;
     }
-
     .footer-inner {
-      max-width: 960px;
+      max-width: 1020px;
       margin: 0 auto;
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
-      gap: 12px;
-      font-size: 0.85rem;
-      color: var(--text-dim);
+      gap: 16px;
     }
-
-    @media (max-width: 640px) {
-      .policy-card {
-        padding: 24px 20px;
-      }
-
-      h1 {
-        font-size: 1.4rem;
-      }
-
-      h2 {
-        font-size: 1.08rem;
-      }
-    }
+    .footer-inner a { color: #7dd3fc; text-decoration: none; font-weight: 600; }
+    .footer-inner a:hover { text-decoration: underline; }
+    @media (max-width: 600px) { .policy-card { padding: 22px 18px; } h1 { font-size: 1.42rem; } }
   </style>
 </head>
 <body>
 
-  <header>
-    <div class="header-inner">
-      <a href="index.html" class="brand">
-        <span class="brand-title">ЯКОРЬ<span>СЕРВИС</span></span>
-        <span class="brand-sub">Ремонт GPS электроякорей</span>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="index.html" class="brand-left">
+        <img src="/logo-dealer.svg" alt="Мастерская ЯкорьСервис" width="64" height="64" style="display: block; flex-shrink: 0;">
+        <div>
+          <div class="logo-top">Мастерская</div>
+          <div class="logo-title">Якорь<span>Сервис</span></div>
+          <div class="logo-sub">Ремонт GPS электроякорей</div>
+        </div>
       </a>
       <a href="index.html" class="back-btn">← На главную</a>
     </div>
   </header>
 
-  <main>
-    <article class="policy-card">
+  <main class="container">
+    <div class="policy-card">
       <h1>Политика в отношении обработки персональных данных</h1>
-      <div class="doc-meta">
-        Редакция от 19.12.2026 г. &nbsp;•&nbsp; Сайт: <a href="https://github.io">yakorservice.github.io</a>
-      </div>
+      <div class="meta-date">Редакция от 21.12.2026 г. • Сайт: yakorservice.github.io</div>
 
       <h2>1. Общие положения</h2>
-      <p>
-        Настоящая политика обработки персональных данных составлена в соответствии с требованиями Федерального закона от 27.07.2006 № 152-ФЗ «О персональных данных» и определяет порядок обработки персональных данных и меры по обеспечению их безопасности, предпринимаемые физическим лицом, применяющим специальный налоговый режим «Налог на профессиональный доход» (самозанятым): <strong>Головня Вячеслав Геннадьевич</strong>, ИНН <strong>320401742850</strong> (далее — Оператор).
-      </p>
-      <p>
-        1.1. Настоящая Политика применяется ко всей информации, которую Оператор может получить о посетителях веб-сайта <strong>https://yakorservice.github.io</strong> (далее — Сайт), а также при обращении Пользователей по указанным на Сайте контактным данным (телефон, электронная почта, мессенджеры WhatsApp и Telegram).
-      </p>
-      <p>
-        1.2. Направляя обращение Оператору по телефону, электронной почте или в мессенджерах с целью получения консультации, диагностики или ремонта оборудования, Пользователь выражает свое согласие с настоящей Политикой и указанными в ней условиями обработки его персональных данных.
-      </p>
+      <p>Настоящая политика обработки персональных данных составлена в соответствии с требованиями Федерального закона от 27.07.2006 № 152-ФЗ «О персональных данных» и определяет порядок обработки персональных данных и меры по обеспечению их безопасности, предпринимаемые физическим лицом, применяющим специальный налоговый режим «Налог на профессиональный доход» (самозанятым): <strong>Головня Вячеслав Геннадьевич</strong>, ИНН <strong>320401742850</strong> (далее — Оператор).</p>
+      <p>1.1. Настоящая Политика применяется ко всей информации, которую Оператор может получить о посетителях веб-сайта <strong>https://yakorservice.github.io/</strong> (далее — Сайт), а также при обращении Пользователей по указанным на Сайте контактным данным (телефон, электронная почта, мессенджеры MAX и Telegram).</p>
+      <p>1.2. Направляя обращение Оператору по телефону, электронной почте или в мессенджерах с целью получения консультации, диагностики или ремонта оборудования, Пользователь выражает свое согласие с настоящей Политикой и указанными в ней условиями обработки его персональных данных.</p>
 
       <h2>2. Какие персональные данные обрабатываются</h2>
-      <p>
-        Оператор обрабатывает минимальный объем данных, который Пользователь добровольно сообщает при обращении для оказания услуг по ремонту и организации доставки оборудования:
-      </p>
+      <p>Оператор обрабатывает минимальный объем данных, который Пользователь добровольно сообщает при обращении для оказания услуг по ремонту и организации доставки оборудования:</p>
       <ul>
         <li>фамилия, имя, отчество;</li>
         <li>номер контактного телефона;</li>
@@ -270,9 +164,7 @@
         <li>адрес доставки, индекс, город, адрес пункта выдачи заказов или терминала транспортной компании (для приёма и обратной отправки оборудования);</li>
         <li>сведения об оборудовании (модель, серийный номер, описание неисправности).</li>
       </ul>
-      <p>
-        На Сайте не используются формы регистрации, онлайн-оплаты и системы веб-аналитики, осуществляющие сбор файлов cookie и персонализированных технических данных.
-      </p>
+      <p>На Сайте не используются формы регистрации, онлайн-оплаты и системы веб-аналитики, осуществляющие сбор файлов cookie и персонализированных технических данных.</p>
 
       <h2>3. Цели обработки персональных данных</h2>
       <p>Оператор обрабатывает персональные данные Пользователя исключительно в следующих целях:</p>
@@ -293,42 +185,34 @@
       </ul>
 
       <h2>5. Порядок хранения, защиты и передачи данных третьим лицам</h2>
-      <p>
-        5.1. Оператор обеспечивает сохранность персональных данных и принимает все разумные организационные и технические меры для защиты их от неправомерного доступа, уничтожения, изменения или распространения.
-      </p>
-      <p>
-        5.2. Персональные данные Пользователя не передаются третьим лицам, за исключением случаев, прямо необходимых для исполнения обязательств перед Пользователем:
-      </p>
+      <p>5.1. Оператор обеспечивает сохранность персональных данных и принимает все разумные организационные и технические меры для защиты их от неправомерного доступа, уничтожения, изменения или распространения.</p>
+      <p>5.2. Персональные данные Пользователя не передаются третьим лицам, за исключением случаев, прямо необходимых для исполнения обязательств перед Пользователем:</p>
       <ul>
         <li>передача ФИО, номера телефона и адреса пункта выдачи / терминала в службы доставки и транспортные компании (СДЭК, ТК КИТ, Яндекс Доставка, OZON и др.) исключительно для пересылки оборудования;</li>
         <li>случаи, установленные действующим законодательством Российской Федерации.</li>
       </ul>
-      <p>
-        5.3. Срок обработки персональных данных определяется достижением целей, для которых они были собраны (завершение ремонта, возврат оборудования и закрытие расчетов), либо до момента отзыва Пользователем согласия на обработку персональных данных.
-      </p>
+      <p>При обращении Пользователя через мессенджеры или электронную почту (в т.ч. зарубежные сервисы) Пользователь самостоятельно определяет канал связи и соглашается с правилами обработки данных соответствующего сервиса.</p>
+      <p>5.3. Срок обработки персональных данных определяется достижением целей, для которых они были собраны (завершение ремонта, возврат оборудования и закрытие расчетов), либо до момента отзыва Пользователем согласия на обработку персональных данных.</p>
 
       <h2>6. Права Пользователя и контакты Оператора</h2>
-      <p>
-        6.1. Пользователь вправе в любой момент запросить информацию об обработке своих персональных данных, потребовать их уточнения, блокирования или уничтожения, а также отозвать согласие на их обработку.
-      </p>
+      <p>6.1. Пользователь вправе в любой момент запросить информацию об обработке своих персональных данных, потребовать их уточнения, блокирования или уничтожения, а также отозвать согласие на их обработку.</p>
       <p>6.2. Для реализации своих прав Пользователь может направить обращение Оператору в свободной форме по следующим контактам:</p>
-      <div class="highlight-box">
+
+      <div class="contacts-box">
         <p><strong>Оператор:</strong> Головня Вячеслав Геннадьевич (самозанятый, ИНН 320401742850)</p>
-        <p><strong>Электронная почта:</strong> <a href="mailto:servicemakoshark@gmail.com">servicemakoshark@gmail.com</a></p>
-        <p><strong>Телефон / мессенджеры:</strong> <a href="tel:+79167961746">+7 (916) 796-17-46</a></p>
+        <p><strong>Электронная почта:</strong> <a href="mailto:yakorservice@gmail.com">yakorservice@gmail.com</a></p>
+        <p><strong>Телефон / мессенджеры (MAX, Telegram):</strong> <a href="tel:+79167961746">+7 (916) 796-17-46</a></p>
       </div>
 
-      <h2>7. Заключительные положения</h2>
-      <p>
-        7.1. Оператор вправе вносить изменения в настоящую Политику без предварительного уведомления Пользователей. Актуальная версия Политики всегда размещена на Сайте в свободном доступе.
-      </p>
-    </article>
+      <h2>7. Заклютельные положения</h2>
+      <p>7.1. Оператор вправе вносить изменения в настоящую Политику без предварительного уведомления Пользователей. Актуальная версия Политики всегда размещена на Сайте в свободном доступе.</p>
+    </div>
   </main>
 
   <footer>
     <div class="footer-inner">
-      <div>© 2026 Сервисный центр GPS электроякорей «ЯкорьСервис». Все права защищены.</div>
-      <div><a href="index.html">← Вернуться на сайт</a></div>
+      <div>© 2026 Мастерская по ремонту GPS электроякорей «ЯкорьСервис» (Исполнитель: Головня В. Г., самозанятый, ИНН 320401742850). Все права защищены.</div>
+      <a href="index.html">← Вернуться на сайт</a>
     </div>
   </footer>
 
